@@ -1,0 +1,70 @@
+html
+head
+    meta
+    title
+    style
+body
+Heading tag:
+Headings are essential for organizing content, making it more readable, and improving the overall structure of a webpage. They also help with SEO (Search Engine Optimization), as search engines use heading tags to understand the hierarchy and importance of the content on a page.
+
+h1
+h2
+h3
+h4
+h5
+h6
+
+paragraph:
+p 
+
+preformatted text tag(pre):
+When you use the <pre> tag, the text inside it is displayed exactly as it is written in the HTML file, preserving any whitespace, line breaks, and indentation. This makes it useful for displaying code, poetry, or any text where the formatting is important.
+
+hr tag:
+br tag:
+text tags:(inline tags )
+b : bold
+i : italic
+em :italic (Keyword for SEO)
+u : underline
+Strong :bold (Keyword for SEO)
+mark : hightlight
+del : struck line 
+ins: 
+
+
+abbr: 
+
+
+list in html:
+Odered List
+ol 
+li
+    <ol type="1">
+    <ol type="A">
+    <ol type="a">
+    <ol type="I">
+    <ol type="i">
+UnOrdered List:
+ul 
+    <ul type="disc">
+    <ul type="square">
+    <ul type="circle">
+    <ul type="none">
+
+
+image Tag :
+img 
+src = source.(atribute)
+alt(atribute)
+
+Video Tag:
+video 
+src,controls, loop, download(atrribrutes)
+
+referencing
+referencing refers to the way elements, resources, or files are linked or referenced within a webpage. This can be done by specifying paths, URLs, or other identifiers to access and display resources (like images, scripts, stylesheets, and other files).
+
+
+
+
