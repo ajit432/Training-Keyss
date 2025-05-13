@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table with Text Wrapping</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            border: 1px solid #ddd;
+            padding: 15px;
+            width: 30%;  /* Adjust the width of each column */
+         word-wrap: break-word;    /*  Enable word wrap inside cells */
+            overflow-wrap: break-word; /* Ensure long words break to next line*/
+        }
+
+        /* Optional: Adding some spacing between table rows */
+        tr {
+            height: 100px;
+        }
+    </style>
+</head>
+<body>
+
+<table>
+    <tr>
+        <td>This is a short text.</td>
+        <td>This is a much longer text that will wrap to the next line when it reaches the end of the cell.</td>
+        <td>Another short text.</td>
+    </tr>
+    <tr>
+        <td>Here is some text that is too long for this cell, and it will wrap accordingly. Just keep writing until it hits the edge.</td>
+        <td>Short text</td>
+        <td>Some more text to demonstrate wrapping behavior.</td>
+    </tr>
+    <tr>
+        <td>Text in a cell.</td>
+        <td>Text in another cell that is long enough to wrap into a new line, demonstrating the wrapping behavior.</td>
+        <td>Final short text.</td>
+    </tr>
+</table>
+
+</body>
+</html>
+

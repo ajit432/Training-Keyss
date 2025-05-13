@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Wrapping Example</title>
+    <style>
+        .container {
+            width: 200px;
+            border: 1px solid #000;
+            padding: 10px;
+        }
+        .nowrap {
+            white-space: nowrap;
+            background-color: lightyellow;
+        }
+        .break-word {
+            overflow-wrap: break-word;
+            background-color: lightgreen;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <p>This is a sentence that will wrap to the next line if necessary. It wraps based on the container's width.</p>
+</div>
+
+<div class="container nowrap">
+    <p>This text will not wrap and will overflow the container if it's too long.</p>
+</div>
+
+<div class="container break-word">
+    <p>Thisisaverylongwordwithoutspacesanditwillbreakautomaticallyifthecontainerisnottallenoughtofit.</p>
+</div>
+
+</body>
+</html>
+
+
+
+
+<!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Overflow</title>
+    <style>
+        .container {
+            width: 150px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            border: 1px solid #000;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    This is some really long text that will be cut off and display an ellipsis if it exceeds the container width.
+</div>
+
+</body>
+</html>

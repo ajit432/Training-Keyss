@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forms</title>
+</head>
+<body>
+    <fieldset>
+        <legend>Info</legend>
+        <!-- <form action="#" method="post">  -->
+        <form> 
+            <label for="name">Name :</label>
+            <input type="text" placeholder="Plz Enter Your Name" id="name" name="name"> <br><br>
+
+            <label for="email">Email:</label>
+            <input type="email" placeholder="Enter Your Email" id="email" name="email"> <br><br>
+
+            <label for="password">Password :</label>
+            <input type="password" placeholder="Enter Your Password" id="password" name="password"> <br><br>
+
+            <!-- radio Selector  -->
+            <label for="Gender">Gender :</label>
+            <label for="male">Male</label>
+            <input type="radio" name="Gender" id="male" value="male">
+            <label for="female">Female</label>
+            <input type="radio" name="Gender" id="female" value="female"> <br><br>
+
+            <!-- checkbox  -->
+            <label for="course">Course :</label>
+            <label for="java">Java </label>
+            <input type="checkbox" name="java" id="java" >
+            <label for="python">, Python </label>
+            <input type="checkbox" name="python" id="python">
+            <label for="django">, Django </label>
+            <input type="checkbox" name="django" id="django">
+            <label for="html">, HTML </label>
+            <input type="checkbox" name="html" id="html"> <br><br>
+
+
+            <!-- Drop Down using select and option   -->
+            
+            <label for="branch">Stream</label>
+            <select name="branch" id="branch">
+                <option value="" disabled selected>Select Your Branch</option> <!-- disabled selected attributes is help to dont select the curent option  -->
+                <option value="CSE">CSE</option>
+                <option value="Civil">Civil</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="EE">EE</option>
+                <option value="ECE">ECE</option>
+            </select> <br><br>
+            
+            
+            <!-- Drop Down using data list and option   -->
+
+            <label for="sec"> Section :</label>
+            <input list="sections" id="sec" name="sec">
+            <datalist id="sections">
+                <option value="Sec-1">Sec-1</option>
+                <option value="Sec-2">Sec-2</option>
+                <option value="Sec-3">Sec-3</option>
+            </datalist> <br><br>
+
+            <label for="color">Color : </label>
+            <input type="color" name="color" id="color"> <br>
+
+            <label for="date">Date :</label>
+            <input type="date" name="date" id="date"> <br>
+
+            <!-- datetime vs datetime-local -->
+            <label for="datetime">datetime :</label>
+            <input type="datetime" name="datetime" id="datetime"> <br>
+            <label for="datetime">datetime :</label>
+            <input type="datetime-local" name="datetime" id="datetime"> <br>
+
+            <label for="addresh">Addresh :</label>
+            <textarea name="addresh" id="addresh" rows="3" cols="20"></textarea><br><br>
+            
+            <!-- <label for="cv">Your Cv:</label>
+            <input type="file" name="cv" id="cv"> <br> -->
+
+            <label for="age">Age</label>
+            <input type="range" id="age" name="age" min="18" max="100" value="20"> <br>
+
+            <button>Submit</button>
+
+        </form>
+    </fieldset>
+</body>
+</html>
