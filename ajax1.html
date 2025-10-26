@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajax</title>
+</head>
+<body>
+    <h1>The XMLHttpRequest Object</h1>
+    <p id="demo">Let Change The Content If click The bellow </p>
+    <button onclick="loaddoc()"> Click</button>
+
+    <script>
+        let btn = document.getElementById("demo")
+        function loaddoc(){
+            var xmlht = new XMLHttpRequest();
+            xmlht.open("GET",'ajax1.text',true);
+            xmlht.onreadystatechange = function(){
+                if(xmlht.readyState == 4 && xmlht.status == 200){
+                    btn.innerHTML=xmlht.responseText;
+                }
+            };
+            
+            xmlht.send();
+            
+        }
+    </script>
+</body>
+</html>

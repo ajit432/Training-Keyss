@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajax POST Request Example</title>
+</head>
+<body>
+    <h1>Send POST Request with XMLHttpRequest</h1>
+    <p id="response">Response will be shown here.</p>
+    <button onclick="sendPostRequest()">Click to Send POST Request</button>
+
+    <script>
+        function sendPostRequest() {
+            // Create a new XMLHttpRequest object
+            var xmlht = new XMLHttpRequest();
+
+            // Specify the type of request (POST) and the URL
+            xmlht.open("POST", "https://jsonplaceholder.typicode.com/posts", true);
+            // xmlht.open("POST", "ajax1.text", true);
+
+            // Set the Content-Type header for JSON data
+            xmlht.setRequestHeader("Content-Type", "application/json");
+
+            // Define the data to be sent in the POST request (as a JSON string)
+            var data = JSON.stringify({
+                title: "foo",
+                body: "bar",
+                userId: 1
+            });
+
+            // Set up the onreadystatechange callback function
+            xmlht.onreadystatechange = function() {
+                if (xmlht.readyState == 4 && xmlht.status == 201) {
+                    // If the request is successful (status code 201 - Created)
+                    document.getElementById("response").innerHTML = "Response: " + xmlht.responseText;
+                    console.log(xmlht.responseText);
+                    
+                } else if (xmlht.readyState == 4) {
+                    // If there was an error with the request
+                    document.getElementById("response").innerHTML = "Error: " + xmlht.statusText;
+                }
+            };
+
+            // Send the POST request with the data
+            xmlht.send(data);
+        }
+    </script>
+</body>
+</html>

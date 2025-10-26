@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>The XMLHttpRequest Object</h1>
+    <p id="demo">Let Change The Content If click The bellow</p>
+    <button onclick="loaddoc()">Click</button>
+    <script>
+      let btn = document.getElementById("demo");
+      function loaddoc() {
+        // Create a new XMLHttpRequest object
+        let xhr = new XMLHttpRequest();
+
+        // Configure the request (GET method, URL to request)
+        xhr.open("GET", "ajax1.text", true);
+
+        // Set up the onload event handler
+        xhr.onreadystatechange = function () {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            // Success - handle the response
+            // let response = JSON.parse(xhr.responseText);
+            btn.innerHTML = xhr.responseText;
+            console.log(btn);
+          } else {
+            // Handle errors
+            console.error("Request failed with status:", xhr.status);
+          }
+        };
+
+        // Set up the onerror event handler
+        xhr.onerror = function () {
+          console.error("Request failed due to network error");
+        };
+        // Send the request
+        xhr.send();
+      }
+    </script>
+  </body>
+</html>
