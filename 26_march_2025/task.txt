@@ -1,0 +1,179 @@
+Sr. No.	Project Name	Target	Total Hours	Start Date	End Date	Status	Percent
+3 to 7							
+1	Trainee	"What is OOP, read in detail about OOP concept like data
+hiding, encapsulation, abstraction, inheritance etc"	5	3-Mar-25	3-Mar-25	completed	100%
+2	Trainee	"Why use ""this"" keyword, what is constructor, how can
+overload constructor, create sample code"	1	3-Mar-25	3-Mar-25	completed	100%
+3	Trainee	"What is Inheritance? in which case we should use inheritance?
+read about about inheritance in details and create sample code."	2	3-Mar-25	3-Mar-25	completed	100%
+1	Trainee	What is Polymorphism? read in details and create sample code to display Polimorphism concept.	2	4-Mar-25	4-Mar-25	completed	100%
+2	Trainee	what is Encapsulation? read in detail and create sample code to show encapsulation.	2	4-Mar-25	4-Mar-25	completed	100%
+3	Trainee	Read in details about Association, Aggregation and Composition read in details and compare with each other to see the difference	2	4-Mar-25	4-Mar-25	completed	100%
+4	Trainee	"What are abstration, read in deails about abstract class, 
+create sample code to create abstract class and use it."	2	4-Mar-25	4-Mar-25	completed	100%
+1	Trainee	Read in details about Method Overridding and Method Overloading	3	5-Mar-25	5-Mar-25	completed	100%
+2	Trainee	What the use of "super" and "static" keyword? create sample code to user super and static keywords.	2	5-Mar-25	5-Mar-25	completed	100%
+3	Trainee	Read in details about to use date class and dateformating	3	5-Mar-25	5-Mar-25	completed	100%
+1	Trainee	What is exception? learn in deeply about different type of exeption generated in code execution.	3	6-Mar-25	6-Mar-25	completed	100%
+2	Trainee	"What is try-catch blok, how to use it and how it work to handle
+exception in code."	2	6-Mar-25	6-Mar-25	completed	100%
+3	Trainee	What is Finally block, what the purpose to use it in exception handling.	2	6-Mar-25	6-Mar-25	completed	100%
+4	Trainee	What is the difference between "throw" and "throws"?	1	6-Mar-25	6-Mar-25	completed	100%
+1	Trainee	What is threading in programming? what is multithreading?	3	7-Mar-25	7-Mar-25	completed	100%
+2	Trainee	What is the lifecycle of a thread?	1	7-Mar-25	7-Mar-25	completed	100%
+3	Trainee	How can create thread?	2	7-Mar-25	7-Mar-25	completed	100%
+4	Trainee	What is synchronization, how it work in threading?	2	7-Mar-25	7-Mar-25	completed	100%
+10 to 13							
+1	Training	Read in details about HTML, CSS and Javascript	5	10-Mar-25	10-Mar-25	completed	100%
+2	Training	"What is web, how web request are handled by web server?
+ what are client and server sides?
+what the use of HTML DocType, header tab and what is the web page structure? 
+Create sample html code by using above tags."	1	10-Mar-25	10-Mar-25	completed	100%
+3	Training	"How to use different type of tags in HTML, read in details about to use Body Tag, 
+Paragraph Spacing, Line Breaks, Header Tags, Text Formatting and Decoration,
+what is inline text formatting?
+create sample html code by using above tags."	2	10-Mar-25	10-Mar-25	completed	100%
+1	Training	"what is unordered and ordered lists, Image Insertion?
+how can embed Videos in HTML?
+what are absolute and relative files?
+ Read about referencing, link creation, anchor tags etc
+Create sample html code by using above tags."	4	11-Mar-25	11-Mar-25	completed	100%
+2	Training	"Read about tables, nested tables, merging cells, text wrapping or column wrapping, table background image, cell Alignment etc
+Read about div, nested div, div aligment, span tag, difference between div and span, how to
+add css to align div etc
+Create sample html code by using above tags."	4	11-Mar-25	11-Mar-25	completed	100%
+1	Training	"What is forms, form tags and attributes, forms - Post vs Get, input text fields,
+select menus, check boxes and radio buttons, text areas and buttons, Iframes"	4	12-Mar-25	12-Mar-25	completed	100%
+2	Training	What is inline, internal and external CSS, what are class and ID selectors, Learn about Pseudo-classes, Styling Hyperlinks	3	12-Mar-25	12-Mar-25	completed	100%
+3	Training	"Learn to use Chrome DevTools to edit any web page css 
+on crome browser."	1	12-Mar-25	12-Mar-25	completed	100%
+1	Training	What the Conflicts Between Selectors	1	13-Mar-25	13-Mar-25	completed	100%
+2	Training	What is Inheritance and the Universal Selector	2	13-Mar-25	13-Mar-25	completed	100%
+3	Training	How to use margins and paddings, How to add Dimensions,How to center page content, What is absolute positioning, How to create pseudo-elements	4	13-Mar-25	13-Mar-25	completed	100%
+4	Training	Build a Layout and show to trainer	1	13-Mar-25	13-Mar-25	completed	100%
+17 to 21							
+1	Training	Learn to use Floats property, clear Floats	1	17-Mar-25	17-Mar-25	completed	100%
+2	Training	Please create simple float layout and show to trainer	2	17-Mar-25	17-Mar-25	completed	100%
+3	Training	What is box-sizing and border-box	2	17-Mar-25	17-Mar-25	completed	100%
+4	Training	"What is Flexbox, Set spacing and aligning flex items, 
+What is flex property"	2	17-Mar-25	17-Mar-25	completed	100%
+5	Training	Please build a simple flexbox layout and show to trainer.	1	17-Mar-25	17-Mar-25	completed	100%
+1	Training	"What is Grid, Learn to sizing grid columns and rows, 
+How to align grid items"	3	18-Mar-25	18-Mar-25	completed	100%
+2	Training	Learn to implement colors, images and Illustrations, icons, shadows, border-radius and whitespace	3	18-Mar-25	18-Mar-25	completed	100%
+3	Training	"Please build a simple CSS Grid Layout and show to 
+trainer"	2	18-Mar-25	18-Mar-25	completed	100%
+1	Training	What is JavaScript?	0.5	19-Mar-25	19-Mar-25	completed	100%
+2	Training	Javascript variable declaration, typecasting, String, learn about Null and Undefined, conditional statement if/else and switch	1	19-Mar-25	19-Mar-25	completed	100%
+3	Training	"Different type of operators arithmatic, assignment, 
+comparison and logical"	0.5	19-Mar-25	19-Mar-25	completed	100%
+4	Training	Learn about implicit type Coercion and explicit type coercion	0.5	19-Mar-25	19-Mar-25	completed	100%
+5	Training	Learn about object creation, read, delete, also learn about array declation, add/edit and delete array entries.	0.5	19-Mar-25	19-Mar-25	completed	100%
+6	Training	"Use different type of loop, create sample code and 
+show to trainer"	0.5	19-Mar-25	19-Mar-25	completed	100%
+7	Training	"How to create function, how to use, scop of function 
+and variable"	0.2	19-Mar-25	19-Mar-25	completed	100%
+8	Training	Learn in details about DOM?	0.3	19-Mar-25	19-Mar-25	completed	100%
+9	Training	"How to select HTML elements using getElementById(), 
+getElementsByClassName() and getElementsByTagName()?"	1	19-Mar-25	19-Mar-25	completed	100%
+10	Training	"What is Query selector? learn in details about 
+querySelector() and querySelectorAll()?"	0.5	19-Mar-25	19-Mar-25	completed	100%
+11	Training	"How to update HTML element content and attributes 
+using JavaScript?"	0.5	19-Mar-25	19-Mar-25	completed	100%
+12	Training	How to update styles of an HTML element?	0.5	19-Mar-25	19-Mar-25	completed	100%
+13	Training	What are Events, Event Listeners and Event Handlers.	1	19-Mar-25	19-Mar-25	completed	100%
+14	Training	"How to add and remove classes to and from HTML 
+elements using JavaScript."	0.5	19-Mar-25	19-Mar-25	completed	100%
+1	Training	What is Ajax, how to send request to server by Ajax?	1	20-Mar-25	20-Mar-25	completed	100%
+2	Training	Learn to handle Ajax response from server.	0.5	20-Mar-25	20-Mar-25	completed	100%
+3	Training	Learn to send POST and GET request to server.	0.5	20-Mar-25	20-Mar-25	completed	100%
+4	Training	"What is jQuery? learn in details about the basic concept 
+of jQuery."	1	20-Mar-25	20-Mar-25	completed	100%
+5	Training	Read in detail about selector and filters in jQuery.	1	20-Mar-25	20-Mar-25	completed	100%
+6	Training	How to add/update HTML elements by jQuery?	0.5	20-Mar-25	20-Mar-25	completed	100%
+7	Training	Learn to add/edit HTML elements style by jQuery?	0.5	20-Mar-25	20-Mar-25	completed	100%
+8	Training	Learn to handle HTML events by jQuery.	1	20-Mar-25	20-Mar-25	completed	100%
+9	Training	What is Php? read in details about PHP version and uses in web development.	0.5	20-Mar-25	20-Mar-25	completed	100%
+10	Training	"What is XAMP? install on your machine and learn to run 
+web server and mysql server"	0.5	20-Mar-25	20-Mar-25	completed	100%
+11	Training	"Learn about PHP code syntex, different way to start PHP 
+code and write statements."	0.5	20-Mar-25	20-Mar-25	completed	100%
+12	Training	Learn about PHP variable declaration, variable scope and uses, Global and static keyword concept	1	20-Mar-25	20-Mar-25	completed	100%
+1	Training	"Difference between echo and print, print_r? how to add comments? different way 
+to add comments."	0.5	21-Mar-25	21-Mar-25	completed	100%
+2	Training	Php data types	1	21-Mar-25	21-Mar-25	completed	100%
+3	Training	PHP objects, Strings, Constants, Operators and all other basics concepts.	1	21-Mar-25	21-Mar-25	completed	100%
+4	Training	How to use conditional statements, if, else if and switch statements	0.5	21-Mar-25	21-Mar-25	completed	100%
+5	Training	White, do while, for loop	1	21-Mar-25	21-Mar-25	completed	100%
+6	Training	Function creation, local and global functions	1	21-Mar-25	21-Mar-25	completed	100%
+7	Training	"Array, single and muli dimensional, how to add, delete and edit value in array, sort
+array"	0.5	21-Mar-25	21-Mar-25	completed	100%
+8	Training	Handle form submission and creation, how to get data from GET and POST methods	1	21-Mar-25	21-Mar-25	completed	100%
+9	Training	File handling	1	21-Mar-25	21-Mar-25	completed	100%
+10	Training	Read/write in file	0.5	21-Mar-25	21-Mar-25	completed	100%
+24 to 28							
+1	Training	File upload and validation for different types of files	1	24-Mar-25	24-Mar-25	completed	100%
+2	Training	Cookies and session	1	24-Mar-25	24-Mar-25	completed	100%
+3	Training	Callback function	0.5	24-Mar-25	24-Mar-25	completed	100%
+4	Training	JSON data handling	1	24-Mar-25	24-Mar-25	completed	100%
+5	Training	Exception handing	0.5	24-Mar-25	24-Mar-25	completed	100%
+6	Training	Classes/Objects	0.5	24-Mar-25	24-Mar-25	completed	100%
+7	Training	"Constructor, Destructor,Access Modifiers,Constants, Inheritance,Static Methods,
+Static Properties, Namespaces, Abstract Classes,Interfaces"	1	24-Mar-25	24-Mar-25	completed	100%
+8	Training	Traits	0.5	24-Mar-25	24-Mar-25	completed	100%
+9	Training	PHP mail	0.5	24-Mar-25	24-Mar-25	completed	100%
+10	Training	What is MySQLi	0.5	24-Mar-25	24-Mar-25	completed	100%
+11	Training	Date fucntions and uses	0.5	24-Mar-25	24-Mar-25	completed	100%
+12	Training	Make database connection	0.5	24-Mar-25	24-Mar-25	completed	100%
+1	Training	Create DB, Create Table, Insert Data, Get Last ID, Insert Multiple, Prepared, Select Data	1	25-Mar-25	25-Mar-25	completed	100%
+2	Training	"Where clouse, Order By data in query, Delete record, update record and set Limit in
+query"	1	25-Mar-25	25-Mar-25	completed	100%
+3	Training	What is database, different type of databases.	0.5	25-Mar-25	25-Mar-25	completed	100%
+4	Training	"What is MySQL database, learn in details about, read
+about PhpMyAdmin"	1	25-Mar-25	25-Mar-25	completed	100%
+5	Training	MySQL security and root superuser	0.5	25-Mar-25	25-Mar-25	completed	100%
+6	Training	MySQL creating a database and table	0.5	25-Mar-25	25-Mar-25	completed	100%
+7	Training	MySQL creating a new user	0.5	25-Mar-25	25-Mar-25	completed	100%
+8	Training	MySQL database and table specific privileges	1	25-Mar-25	25-Mar-25	completed	100%
+9	Training	MySQL modifying and deleting a table	1	25-Mar-25	25-Mar-25	completed	100%
+10	Training	MySQL modifying and deleting a database	0.5	25-Mar-25	25-Mar-25	completed	100%
+11	Training	Import and exprot database by command and PhpMyAdmin	0.5	25-Mar-25	25-Mar-25	completed	100%
+1	Training	MySQL data types	0.5	26-Mar-25	26-Mar-25	completed	100%
+2	Training	Select query	0.5	26-Mar-25	26-Mar-25	completed	100%
+3	Training	Different keyword of MySql like Distinct	0.5	26-Mar-25	26-Mar-25	completed	100%
+4	Training	Where clause, AND, OR and Order By	1	26-Mar-25	26-Mar-25	completed	100%
+5	Training	INSER, UPDATE and DELETE queries	0.5	26-Mar-25	26-Mar-25	completed	100%
+6	Training	Having clause	1	26-Mar-25	26-Mar-25	completed	100%
+7	Training	Different types of JOIN	0.5	26-Mar-25	26-Mar-25	completed	100%
+8	Training	Sub query	0.5	26-Mar-25	26-Mar-25		
+9	Training	Delete specific record from table	0.5	26-Mar-25	26-Mar-25		
+10	Training	Indexing	0.5	26-Mar-25	26-Mar-25		
+11	Training	Primary and Foreign keys	0.5	26-Mar-25	26-Mar-25		
+12	Training	Stored Procedures	0.5	26-Mar-25	26-Mar-25		
+13	Training	MySQL function	0.5	26-Mar-25	26-Mar-25		
+14	Training	MySQL view	0.5	26-Mar-25	26-Mar-25		
+							
+							
+							
+							
+							
+							
+							
+							
+							
+							
+							
+							
+							
+							
+							
+							
+							
+							
+							
+							
+							
+							
+							
+							
+							

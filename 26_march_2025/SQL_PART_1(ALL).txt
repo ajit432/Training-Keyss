@@ -1,0 +1,1231 @@
+1t
+
+
+Setting environment for using XAMPP for Windows.
+Ajit Kumar Behera@KEYSS106L c:\xampp
+# mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 8
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> cls
+    -> clscr
+    -> show databases
+    ->
+    ->
+    ->
+    ->
+    ->
+    ->
+    -> show databases;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'cls
+clscr
+show databases
+
+
+
+
+
+
+show databases' at line 1
+MariaDB [(none)]> show databases;
++--------------------+
+| Database           |
++--------------------+
+| ajit               |
+| information_schema |
+| my_database        |
+| my_database2       |
+| my_database3       |
+| mysql              |
+| performance_schema |
+| phpmyadmin         |
+| test               |
++--------------------+
+9 rows in set (0.049 sec)
+
+MariaDB [(none)]> create database ajit_emp;
+Query OK, 1 row affected (0.003 sec)
+
+MariaDB [(none)]> show databases;
++--------------------+
+| Database           |
++--------------------+
+| ajit               |
+| ajit_emp           |
+| information_schema |
+| my_database        |
+| my_database2       |
+| my_database3       |
+| mysql              |
+| performance_schema |
+| phpmyadmin         |
+| test               |
++--------------------+
+10 rows in set (0.001 sec)
+
+MariaDB [(none)]> use ajit_emp;
+Database changed
+MariaDB [ajit_emp]> CREATE TABLE EMP (
+    ->     EMP_ID INT IDENTITY(1,1) PRIMARY KEY,
+    ->     EMP_NAME VARCHAR(100) NOT NULL,
+    ->     JOB_TITLE VARCHAR(50),
+    ->     DEPARTMENT VARCHAR(50),
+    ->     SALARY DECIMAL(10,2),
+    ->     HIRE_DATE DATE
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '(1,1) PRIMARY KEY,
+    EMP_NAME VARCHAR(100) NOT NULL,
+    JOB_TITLE VARCHA...' at line 2
+MariaDB [ajit_emp]> create table emp ()
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ')' at line 1
+MariaDB [ajit_emp]>
+MariaDB [ajit_emp]>
+MariaDB [ajit_emp]> create table emp(
+    -> EMP_ID INT AUTO_INCREMENT PRIMARY KEY,
+    ->   EMP_NAME VARCHAR(100) NOT NULL,
+    -> JOB_TITLE VARCHAR(50),
+    ->   DEPARTMENT VARCHAR(50),
+    -> SALARY DECIMAL(10,2),
+    -> HIRE_DATE DATE
+    -> );
+Query OK, 0 rows affected (0.013 sec)
+
+MariaDB [ajit_emp]> select * from ajit_emp;
+ERROR 1146 (42S02): Table 'ajit_emp.ajit_emp' doesn't exist
+MariaDB [ajit_emp]> SHOW TABLES;
++--------------------+
+| Tables_in_ajit_emp |
++--------------------+
+| emp                |
++--------------------+
+1 row in set (0.001 sec)
+
+MariaDB [ajit_emp]> INSERT INTO emp (EMP_NAME, JOB_TITLE, DEPARTMENT, SALARY, HIRE_DATE)
+    -> VALUES
+    -> ('John Doe', 'Software Engineer', 'IT', 75000.00, '2020-06-15'),
+    -> ('Jane Smith', 'HR Manager', 'Human Resources', 85000.00, '2018-09-23'),
+    -> ('Michael Brown', 'Data Analyst', 'Finance', 72000.00, '2019-11-12'),
+    -> ('Emily Johnson', 'Marketing Executive', 'Marketing', 68000.00, '2021-02-01'),
+    -> ('David Wilson', 'Sales Manager', 'Sales', 90000.00, '2017-07-19'),
+    -> ('Sarah Miller', 'Product Manager', 'Product', 95000.00, '2016-04-25');
+Query OK, 6 rows affected (0.053 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+MariaDB [ajit_emp]> select * from emp;
++--------+---------------+---------------------+-----------------+----------+------------+
+| EMP_ID | EMP_NAME      | JOB_TITLE           | DEPARTMENT      | SALARY   | HIRE_DATE  |
++--------+---------------+---------------------+-----------------+----------+------------+
+|      1 | John Doe      | Software Engineer   | IT              | 75000.00 | 2020-06-15 |
+|      2 | Jane Smith    | HR Manager          | Human Resources | 85000.00 | 2018-09-23 |
+|      3 | Michael Brown | Data Analyst        | Finance         | 72000.00 | 2019-11-12 |
+|      4 | Emily Johnson | Marketing Executive | Marketing       | 68000.00 | 2021-02-01 |
+|      5 | David Wilson  | Sales Manager       | Sales           | 90000.00 | 2017-07-19 |
+|      6 | Sarah Miller  | Product Manager     | Product         | 95000.00 | 2016-04-25 |
++--------+---------------+---------------------+-----------------+----------+------------+
+6 rows in set (0.001 sec)
+
+MariaDB [ajit_emp]> select EMP_NAME , JOB_TITLE
+    -> FROM emp;
++---------------+---------------------+
+| EMP_NAME      | JOB_TITLE           |
++---------------+---------------------+
+| John Doe      | Software Engineer   |
+| Jane Smith    | HR Manager          |
+| Michael Brown | Data Analyst        |
+| Emily Johnson | Marketing Executive |
+| David Wilson  | Sales Manager       |
+| Sarah Miller  | Product Manager     |
++---------------+---------------------+
+6 rows in set (0.001 sec)
+
+MariaDB [ajit_emp]> SELECT DISTINCT JOB_TITLE
+    -> FROM EMP;
++---------------------+
+| JOB_TITLE           |
++---------------------+
+| Software Engineer   |
+| HR Manager          |
+| Data Analyst        |
+| Marketing Executive |
+| Sales Manager       |
+| Product Manager     |
++---------------------+
+6 rows in set (0.001 sec)
+
+MariaDB [ajit_emp]> SELECT EMP_NAME , SAL*12
+    -> FROM EMP;
+ERROR 1054 (42S22): Unknown column 'SAL' in 'field list'
+MariaDB [ajit_emp]> SELECT EMP_NAME, SALARY*12
+    -> FROM emp;
++---------------+------------+
+| EMP_NAME      | SALARY*12  |
++---------------+------------+
+| John Doe      |  900000.00 |
+| Jane Smith    | 1020000.00 |
+| Michael Brown |  864000.00 |
+| Emily Johnson |  816000.00 |
+| David Wilson  | 1080000.00 |
+| Sarah Miller  | 1140000.00 |
++---------------+------------+
+6 rows in set (0.000 sec)
+
+MariaDB [ajit_emp]> select *
+    -> from emp
+    -> where salary >20000;
++--------+---------------+---------------------+-----------------+----------+------------+
+| EMP_ID | EMP_NAME      | JOB_TITLE           | DEPARTMENT      | SALARY   | HIRE_DATE  |
++--------+---------------+---------------------+-----------------+----------+------------+
+|      1 | John Doe      | Software Engineer   | IT              | 75000.00 | 2020-06-15 |
+|      2 | Jane Smith    | HR Manager          | Human Resources | 85000.00 | 2018-09-23 |
+|      3 | Michael Brown | Data Analyst        | Finance         | 72000.00 | 2019-11-12 |
+|      4 | Emily Johnson | Marketing Executive | Marketing       | 68000.00 | 2021-02-01 |
+|      5 | David Wilson  | Sales Manager       | Sales           | 90000.00 | 2017-07-19 |
+|      6 | Sarah Miller  | Product Manager     | Product         | 95000.00 | 2016-04-25 |
++--------+---------------+---------------------+-----------------+----------+------------+
+6 rows in set (0.001 sec)
+
+MariaDB [ajit_emp]> seke
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'seke' at line 1
+MariaDB [ajit_emp]>
+MariaDB [ajit_emp]> select * from emp;
++--------+---------------+---------------------+-----------------+----------+------------+
+| EMP_ID | EMP_NAME      | JOB_TITLE           | DEPARTMENT      | SALARY   | HIRE_DATE  |
++--------+---------------+---------------------+-----------------+----------+------------+
+|      1 | John Doe      | Software Engineer   | IT              | 75000.00 | 2020-06-15 |
+|      2 | Jane Smith    | HR Manager          | Human Resources | 85000.00 | 2018-09-23 |
+|      3 | Michael Brown | Data Analyst        | Finance         | 72000.00 | 2019-11-12 |
+|      4 | Emily Johnson | Marketing Executive | Marketing       | 68000.00 | 2021-02-01 |
+|      5 | David Wilson  | Sales Manager       | Sales           | 90000.00 | 2017-07-19 |
+|      6 | Sarah Miller  | Product Manager     | Product         | 95000.00 | 2016-04-25 |
++--------+---------------+---------------------+-----------------+----------+------------+
+6 rows in set (0.001 sec)
+
+MariaDB [ajit_emp]> select *
+    -> from emp
+    -> where (JOB_TITLE = 'IT' AND SALARY >70000);
+Empty set (0.001 sec)
+
+MariaDB [ajit_emp]> where (JOB_TITLE = 'IT' AND SALARY <70000);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'where (JOB_TITLE = 'IT' AND SALARY <70000)' at line 1
+MariaDB [ajit_emp]> 70,000
+    ->
+    -> select *
+    ->     -> from emp
+    ->     -> where (JOB_TITLE = 'IT' AND SALARY <70000);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '70,000
+
+select *
+    -> from emp
+    -> where (JOB_TITLE = 'IT' AND SALARY <7...' at line 1
+MariaDB [ajit_emp]>
+MariaDB [ajit_emp]>
+MariaDB [ajit_emp]> SELECT *
+    -> FROM emp
+    -> where JOB_TITLE ='IT' AND SALARY >7000;
+Empty set (0.001 sec)
+
+MariaDB [ajit_emp]> SELECT *
+    -> FROM emp
+    -> where DEPARTMENT ='IT' AND SALARY >70000;
++--------+----------+-------------------+------------+----------+------------+
+| EMP_ID | EMP_NAME | JOB_TITLE         | DEPARTMENT | SALARY   | HIRE_DATE  |
++--------+----------+-------------------+------------+----------+------------+
+|      1 | John Doe | Software Engineer | IT         | 75000.00 | 2020-06-15 |
++--------+----------+-------------------+------------+----------+------------+
+1 row in set (0.001 sec)
+
+MariaDB [ajit_emp]> SELECT *
+    -> FROM EMP
+    -> WHERE JOB_TITLE ='HR Manager' OR JOB_TITLE ='Sales Manager';
++--------+--------------+---------------+-----------------+----------+------------+
+| EMP_ID | EMP_NAME     | JOB_TITLE     | DEPARTMENT      | SALARY   | HIRE_DATE  |
++--------+--------------+---------------+-----------------+----------+------------+
+|      2 | Jane Smith   | HR Manager    | Human Resources | 85000.00 | 2018-09-23 |
+|      5 | David Wilson | Sales Manager | Sales           | 90000.00 | 2017-07-19 |
++--------+--------------+---------------+-----------------+----------+------------+
+2 rows in set (0.001 sec)
+
+MariaDB [ajit_emp]> SELECT * FROM EMP ORDER BY HIRE_DATE ASC;
++--------+---------------+---------------------+-----------------+----------+------------+
+| EMP_ID | EMP_NAME      | JOB_TITLE           | DEPARTMENT      | SALARY   | HIRE_DATE  |
++--------+---------------+---------------------+-----------------+----------+------------+
+|      6 | Sarah Miller  | Product Manager     | Product         | 95000.00 | 2016-04-25 |
+|      5 | David Wilson  | Sales Manager       | Sales           | 90000.00 | 2017-07-19 |
+|      2 | Jane Smith    | HR Manager          | Human Resources | 85000.00 | 2018-09-23 |
+|      3 | Michael Brown | Data Analyst        | Finance         | 72000.00 | 2019-11-12 |
+|      1 | John Doe      | Software Engineer   | IT              | 75000.00 | 2020-06-15 |
+|      4 | Emily Johnson | Marketing Executive | Marketing       | 68000.00 | 2021-02-01 |
++--------+---------------+---------------------+-----------------+----------+------------+
+6 rows in set (0.001 sec)
+
+MariaDB [ajit_emp]> SELECT *
+    -> FROM EMP
+    -> ORDER BY Bye
+
+Ajit Kumar Behera@KEYSS106L c:\xampp
+# ;
+Ajit Kumar Behera@KEYSS106L c:\xampp
+#
+Ajit Kumar Behera@KEYSS106L c:\xampp
+# SELECT *
+'SELECT' is not recognized as an internal or external command,
+operable program or batch file.
+
+Ajit Kumar Behera@KEYSS106L c:\xampp
+# FROM
+'FROM' is not recognized as an internal or external command,
+operable program or batch file.
+
+Ajit Kumar Behera@KEYSS106L c:\xampp
+#
+Ajit Kumar Behera@KEYSS106L c:\xampp
+#
+Ajit Kumar Behera@KEYSS106L c:\xampp
+# USE ajit_emp
+'USE' is not recognized as an internal or external command,
+operable program or batch file.
+
+Ajit Kumar Behera@KEYSS106L c:\xampp
+# mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 9
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> use ajit_emp;
+Database changed
+MariaDB [ajit_emp]> select *
+    -> from emp
+    -> oder by HIRE_DATE DESC;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'by HIRE_DATE DESC' at line 3
+MariaDB [ajit_emp]> SELECT * FROM EMP ORDER BY HIRE_DATE DESC;
++--------+---------------+---------------------+-----------------+----------+------------+
+| EMP_ID | EMP_NAME      | JOB_TITLE           | DEPARTMENT      | SALARY   | HIRE_DATE  |
++--------+---------------+---------------------+-----------------+----------+------------+
+|      4 | Emily Johnson | Marketing Executive | Marketing       | 68000.00 | 2021-02-01 |
+|      1 | John Doe      | Software Engineer   | IT              | 75000.00 | 2020-06-15 |
+|      3 | Michael Brown | Data Analyst        | Finance         | 72000.00 | 2019-11-12 |
+|      2 | Jane Smith    | HR Manager          | Human Resources | 85000.00 | 2018-09-23 |
+|      5 | David Wilson  | Sales Manager       | Sales           | 90000.00 | 2017-07-19 |
+|      6 | Sarah Miller  | Product Manager     | Product         | 95000.00 | 2016-04-25 |
++--------+---------------+---------------------+-----------------+----------+------------+
+6 rows in set (0.001 sec)
+
+MariaDB [ajit_emp]> show tables;
++--------------------+
+| Tables_in_ajit_emp |
++--------------------+
+| emp                |
++--------------------+
+1 row in set (0.001 sec)
+
+MariaDB [ajit_emp]> insert into emp
+    -> values
+    -> (10,'ajit','soft ware enngineer','IT',200000,2025-03-03);
+Query OK, 1 row affected, 1 warning (0.005 sec)
+
+MariaDB [ajit_emp]> select * from emp;
++--------+---------------+---------------------+-----------------+-----------+------------+
+| EMP_ID | EMP_NAME      | JOB_TITLE           | DEPARTMENT      | SALARY    | HIRE_DATE  |
++--------+---------------+---------------------+-----------------+-----------+------------+
+|      1 | John Doe      | Software Engineer   | IT              |  75000.00 | 2020-06-15 |
+|      2 | Jane Smith    | HR Manager          | Human Resources |  85000.00 | 2018-09-23 |
+|      3 | Michael Brown | Data Analyst        | Finance         |  72000.00 | 2019-11-12 |
+|      4 | Emily Johnson | Marketing Executive | Marketing       |  68000.00 | 2021-02-01 |
+|      5 | David Wilson  | Sales Manager       | Sales           |  90000.00 | 2017-07-19 |
+|      6 | Sarah Miller  | Product Manager     | Product         |  95000.00 | 2016-04-25 |
+|     10 | ajit          | soft ware enngineer | IT              | 200000.00 | 0000-00-00 |
++--------+---------------+---------------------+-----------------+-----------+------------+
+7 rows in set (0.001 sec)
+
+MariaDB [ajit_emp]> update from emp
+    -> set HIRE_DATE = '2025-03-03'
+    -> where emp_id = 10;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'from emp
+set HIRE_DATE = '2025-03-03'
+where emp_id = 10' at line 1
+MariaDB [ajit_emp]> update emp
+    -> set HIRE_DATE = '2025-03-03'
+    -> where emp_id = 10;
+Query OK, 1 row affected (0.004 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [ajit_emp]> select * from emp;
++--------+---------------+---------------------+-----------------+-----------+------------+
+| EMP_ID | EMP_NAME      | JOB_TITLE           | DEPARTMENT      | SALARY    | HIRE_DATE  |
++--------+---------------+---------------------+-----------------+-----------+------------+
+|      1 | John Doe      | Software Engineer   | IT              |  75000.00 | 2020-06-15 |
+|      2 | Jane Smith    | HR Manager          | Human Resources |  85000.00 | 2018-09-23 |
+|      3 | Michael Brown | Data Analyst        | Finance         |  72000.00 | 2019-11-12 |
+|      4 | Emily Johnson | Marketing Executive | Marketing       |  68000.00 | 2021-02-01 |
+|      5 | David Wilson  | Sales Manager       | Sales           |  90000.00 | 2017-07-19 |
+|      6 | Sarah Miller  | Product Manager     | Product         |  95000.00 | 2016-04-25 |
+|     10 | ajit          | soft ware enngineer | IT              | 200000.00 | 2025-03-03 |
++--------+---------------+---------------------+-----------------+-----------+------------+
+7 rows in set (0.000 sec)
+
+MariaDB [ajit_emp]> delect from emp
+    -> where emp_id = 5;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'delect from emp
+where emp_id = 5' at line 1
+MariaDB [ajit_emp]> delete from emp
+    -> where emp_id =6;
+Query OK, 1 row affected (0.004 sec)
+
+MariaDB [ajit_emp]> select * from emp;
++--------+---------------+---------------------+-----------------+-----------+------------+
+| EMP_ID | EMP_NAME      | JOB_TITLE           | DEPARTMENT      | SALARY    | HIRE_DATE  |
++--------+---------------+---------------------+-----------------+-----------+------------+
+|      1 | John Doe      | Software Engineer   | IT              |  75000.00 | 2020-06-15 |
+|      2 | Jane Smith    | HR Manager          | Human Resources |  85000.00 | 2018-09-23 |
+|      3 | Michael Brown | Data Analyst        | Finance         |  72000.00 | 2019-11-12 |
+|      4 | Emily Johnson | Marketing Executive | Marketing       |  68000.00 | 2021-02-01 |
+|      5 | David Wilson  | Sales Manager       | Sales           |  90000.00 | 2017-07-19 |
+|     10 | ajit          | soft ware enngineer | IT              | 200000.00 | 2025-03-03 |
++--------+---------------+---------------------+-----------------+-----------+------------+
+6 rows in set (0.000 sec)
+
+MariaDB [ajit_emp]> select DEPARTMENT from emp;
++-----------------+
+| DEPARTMENT      |
++-----------------+
+| IT              |
+| Human Resources |
+| Finance         |
+| Marketing       |
+| Sales           |
+| IT              |
++-----------------+
+6 rows in set (0.001 sec)
+
+MariaDB [ajit_emp]> select sum(SALARY)
+    -> from emp;
++-------------+
+| sum(SALARY) |
++-------------+
+|   590000.00 |
++-------------+
+1 row in set (0.000 sec)
+
+MariaDB [ajit_emp]> select DEPARTMENT , sum(SALARY)
+    -> from emp
+    -> group by DEPARTMENT
+    -> where (sum(SALARY)/2 ) >80000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'where (sum(SALARY)/2 ) >80000' at line 4
+MariaDB [ajit_emp]> select DEPARTMENT , avg(SALARY)
+    -> from emp
+    -> group by DEPARTMENT
+    -> having avg(SALARY) >80000;
++-----------------+---------------+
+| DEPARTMENT      | avg(SALARY)   |
++-----------------+---------------+
+| Human Resources |  85000.000000 |
+| IT              | 137500.000000 |
+| Sales           |  90000.000000 |
++-----------------+---------------+
+3 rows in set (0.001 sec)
+
+MariaDB [ajit_emp]> select * from emp;
++--------+---------------+---------------------+-----------------+-----------+------------+
+| EMP_ID | EMP_NAME      | JOB_TITLE           | DEPARTMENT      | SALARY    | HIRE_DATE  |
++--------+---------------+---------------------+-----------------+-----------+------------+
+|      1 | John Doe      | Software Engineer   | IT              |  75000.00 | 2020-06-15 |
+|      2 | Jane Smith    | HR Manager          | Human Resources |  85000.00 | 2018-09-23 |
+|      3 | Michael Brown | Data Analyst        | Finance         |  72000.00 | 2019-11-12 |
+|      4 | Emily Johnson | Marketing Executive | Marketing       |  68000.00 | 2021-02-01 |
+|      5 | David Wilson  | Sales Manager       | Sales           |  90000.00 | 2017-07-19 |
+|     10 | ajit          | soft ware enngineer | IT              | 200000.00 | 2025-03-03 |
++--------+---------------+---------------------+-----------------+-----------+------------+
+6 rows in set (0.001 sec)
+
+MariaDB [ajit_emp]> select JOB_TITLE,
+    -> EMP_name
+    -> from emp
+    -> group by DEPARTMENT
+    -> having ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 5
+MariaDB [ajit_emp]> SELECT JOB_TITLE, COUNT(*) AS Employee_Count
+    -> FROM EMP
+    -> GROUP BY JOB_TITLE
+    -> HAVING COUNT(*) > 1;
+Empty set (0.000 sec)
+
+MariaDB [ajit_emp]>
+MariaDB [ajit_emp]> SELECT JOB_TITLE, COUNT(*)
+    -> FROM EMP
+    -> GROUP BY JOB_TITLE
+    -> HAVING COUNT(*) > 1;
+Empty set (0.001 sec)
+
+MariaDB [ajit_emp]> update from emp
+    -> set JOB_TITLE = 'Software Engineer'
+    -> where EMP_ID = 10;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'from emp
+set JOB_TITLE = 'Software Engineer'
+where EMP_ID = 10' at line 1
+MariaDB [ajit_emp]> upadte emp
+    -> set JOB_TITLE = 'Software Engineer'
+    -> where EMP_ID = 10;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'upadte emp
+set JOB_TITLE = 'Software Engineer'
+where EMP_ID = 10' at line 1
+MariaDB [ajit_emp]> upate emp
+    -> set JOB_TITLE = 'Software Engineer'
+    -> where EMP_NAME = 'ajit';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'upate emp
+set JOB_TITLE = 'Software Engineer'
+where EMP_NAME = 'ajit'' at line 1
+MariaDB [ajit_emp]> UPDATE EMP
+    -> SET JOB_TITLE = 'Software Engineer'
+    -> WHERE EMP_ID = 7;  -- Change 7 to the correct EMP_ID
+Query OK, 0 rows affected (0.000 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+MariaDB [ajit_emp]> UPDATE EMP
+    -> SET JOB_TITLE = 'Software Engineer'
+    -> WHERE EMP_ID = 10;
+Query OK, 1 row affected (0.005 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [ajit_emp]> SELECT JOB_TITLE, COUNT(*)
+    ->     -> FROM EMP
+    ->     -> GROUP BY JOB_TITLE
+    ->     -> HAVING COUNT(*) > 1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '> FROM EMP
+    -> GROUP BY JOB_TITLE
+    -> HAVING COUNT(*) > 1' at line 2
+MariaDB [ajit_emp]>
+MariaDB [ajit_emp]> SELECT JOB_TITLE, COUNT(*) AS Employee_Count
+    -> FROM EMP
+    -> GROUP BY JOB_TITLE
+    -> HAVING COUNT(*) > 1;
++-------------------+----------------+
+| JOB_TITLE         | Employee_Count |
++-------------------+----------------+
+| Software Engineer |              2 |
++-------------------+----------------+
+1 row in set (0.000 sec)
+
+MariaDB [ajit_emp]> select * from emp;
++--------+---------------+---------------------+-----------------+-----------+------------+
+| EMP_ID | EMP_NAME      | JOB_TITLE           | DEPARTMENT      | SALARY    | HIRE_DATE  |
++--------+---------------+---------------------+-----------------+-----------+------------+
+|      1 | John Doe      | Software Engineer   | IT              |  75000.00 | 2020-06-15 |
+|      2 | Jane Smith    | HR Manager          | Human Resources |  85000.00 | 2018-09-23 |
+|      3 | Michael Brown | Data Analyst        | Finance         |  72000.00 | 2019-11-12 |
+|      4 | Emily Johnson | Marketing Executive | Marketing       |  68000.00 | 2021-02-01 |
+|      5 | David Wilson  | Sales Manager       | Sales           |  90000.00 | 2017-07-19 |
+|     10 | ajit          | Software Engineer   | IT              | 200000.00 | 2025-03-03 |
++--------+---------------+---------------------+-----------------+-----------+------------+
+6 rows in set (0.001 sec)
+
+MariaDB [ajit_emp]> select DEPARTMENT
+    -> from emp
+    -> group by DEPARTMENT;
++-----------------+
+| DEPARTMENT      |
++-----------------+
+| Finance         |
+| Human Resources |
+| IT              |
+| Marketing       |
+| Sales           |
++-----------------+
+5 rows in set (0.001 sec)
+
+MariaDB [ajit_emp]> select DEPARTMENT,JOB_TITLE
+    -> from emp
+    -> group by DEPARTMENT;
++-----------------+---------------------+
+| DEPARTMENT      | JOB_TITLE           |
++-----------------+---------------------+
+| Finance         | Data Analyst        |
+| Human Resources | HR Manager          |
+| IT              | Software Engineer   |
+| Marketing       | Marketing Executive |
+| Sales           | Sales Manager       |
++-----------------+---------------------+
+5 rows in set (0.001 sec)
+
+MariaDB [ajit_emp]> select * from emp;
++--------+---------------+---------------------+-----------------+-----------+------------+
+| EMP_ID | EMP_NAME      | JOB_TITLE           | DEPARTMENT      | SALARY    | HIRE_DATE  |
++--------+---------------+---------------------+-----------------+-----------+------------+
+|      1 | John Doe      | Software Engineer   | IT              |  75000.00 | 2020-06-15 |
+|      2 | Jane Smith    | HR Manager          | Human Resources |  85000.00 | 2018-09-23 |
+|      3 | Michael Brown | Data Analyst        | Finance         |  72000.00 | 2019-11-12 |
+|      4 | Emily Johnson | Marketing Executive | Marketing       |  68000.00 | 2021-02-01 |
+|      5 | David Wilson  | Sales Manager       | Sales           |  90000.00 | 2017-07-19 |
+|     10 | ajit          | Software Engineer   | IT              | 200000.00 | 2025-03-03 |
++--------+---------------+---------------------+-----------------+-----------+------------+
+6 rows in set (0.001 sec)
+
+MariaDB [ajit_emp]> CREATE TABLE EMP_PROJECTS (
+    -> PROJECT_ID INT PRIMARY KEY,
+    -> EMP_ID INT,
+    ->     PROJECT_NAME VARCHAR(255),
+    ->     START_DATE DATE,
+    ->     END_DATE DATE,
+    ->     ROLE VARCHAR(100),
+    ->     FOREIGN KEY (EMP_ID) REFERENCES EMPLOYEES(EMP_ID)
+    -> );
+ERROR 1005 (HY000): Can't create table `ajit_emp`.`emp_projects` (errno: 150 "Foreign key constraint is incorrectly formed")
+MariaDB [ajit_emp]> CREATE TABLE EMP_PROJECTS (
+    ->     -> PROJECT_ID INT PRIMARY KEY,
+    ->     -> EMP_ID INT,
+    ->     ->     PROJECT_NAME VARCHAR(255),
+    ->     ->     START_DATE DATE,
+    ->     ->     END_DATE DATE,
+    ->     ->     ROLE VARCHAR(100)
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '-> PROJECT_ID INT PRIMARY KEY,
+    -> EMP_ID INT,
+    ->     PROJECT_NAME VAR...' at line 2
+MariaDB [ajit_emp]> CREATE TABLE EMP_PROJECTS (
+    ->     PROJECT_ID INT PRIMARY KEY,
+    ->     EMP_ID INT,    PROJECT_NAME VARCHAR(255),
+    -> START_DATE DATE,
+    ->     END_DATE DATE,
+    ->     ROLE VARCHAR(100));
+Query OK, 0 rows affected (0.016 sec)
+
+MariaDB [ajit_emp]> show tables;
++--------------------+
+| Tables_in_ajit_emp |
++--------------------+
+| emp                |
+| emp_projects       |
++--------------------+
+2 rows in set (0.001 sec)
+
+MariaDB [ajit_emp]> INSERT INTO EMP_PROJECTS (PROJECT_ID, EMP_ID, PROJECT_NAME, START_DATE, END_DATE, ROLE) VALUES
+    -> (101, 1, 'AI Development', '2023-01-10', '2023-12-31', 'Lead Engineer'),
+    -> (102, 2, 'Employee Training', '2022-06-01', '2022-12-01', 'Project Manager'),
+    -> (103, 3, 'Financial Analytics', '2021-09-15', '2022-08-30', 'Data Analyst'),
+    -> (104, 4, 'Social Media Boost', '2023-04-01', '2023-10-31', 'Marketing Head'),
+    -> (105, 5, 'Sales Strategy Revamp', '2022-02-10', '2022-12-31', 'Sales Director'),
+    -> (106, 10, 'Cloud Migration', '2025-03-10', '2025-12-31', 'Software Engineer');
+Query OK, 6 rows affected (0.005 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+MariaDB [ajit_emp]> select * from emp_projects;
++------------+--------+-----------------------+------------+------------+-------------------+
+| PROJECT_ID | EMP_ID | PROJECT_NAME          | START_DATE | END_DATE   | ROLE              |
++------------+--------+-----------------------+------------+------------+-------------------+
+|        101 |      1 | AI Development        | 2023-01-10 | 2023-12-31 | Lead Engineer     |
+|        102 |      2 | Employee Training     | 2022-06-01 | 2022-12-01 | Project Manager   |
+|        103 |      3 | Financial Analytics   | 2021-09-15 | 2022-08-30 | Data Analyst      |
+|        104 |      4 | Social Media Boost    | 2023-04-01 | 2023-10-31 | Marketing Head    |
+|        105 |      5 | Sales Strategy Revamp | 2022-02-10 | 2022-12-31 | Sales Director    |
+|        106 |     10 | Cloud Migration       | 2025-03-10 | 2025-12-31 | Software Engineer |
++------------+--------+-----------------------+------------+------------+-------------------+
+6 rows in set (0.001 sec)
+
+MariaDB [ajit_emp]> select *
+    -> from emp,emp_projrcts;
+ERROR 1146 (42S02): Table 'ajit_emp.emp_projrcts' doesn't exist
+MariaDB [ajit_emp]> from emp,emp_projects;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'from emp,emp_projects' at line 1
+MariaDB [ajit_emp]> select *
+    -> from emp,emp_projects;
++--------+---------------+---------------------+-----------------+-----------+------------+------------+--------+-----------------------+------------+------------+-------------------+
+| EMP_ID | EMP_NAME      | JOB_TITLE           | DEPARTMENT      | SALARY    | HIRE_DATE  | PROJECT_ID | EMP_ID | PROJECT_NAME          | START_DATE | END_DATE   | ROLE              |
++--------+---------------+---------------------+-----------------+-----------+------------+------------+--------+-----------------------+------------+------------+-------------------+
+|      1 | John Doe      | Software Engineer   | IT              |  75000.00 | 2020-06-15 |        101 |      1 | AI Development        | 2023-01-10 | 2023-12-31 | Lead Engineer     |
+|      2 | Jane Smith    | HR Manager          | Human Resources |  85000.00 | 2018-09-23 |        101 |      1 | AI Development        | 2023-01-10 | 2023-12-31 | Lead Engineer     |
+|      3 | Michael Brown | Data Analyst        | Finance         |  72000.00 | 2019-11-12 |        101 |      1 | AI Development        | 2023-01-10 | 2023-12-31 | Lead Engineer     |
+|      4 | Emily Johnson | Marketing Executive | Marketing       |  68000.00 | 2021-02-01 |        101 |      1 | AI Development        | 2023-01-10 | 2023-12-31 | Lead Engineer     |
+|      5 | David Wilson  | Sales Manager       | Sales           |  90000.00 | 2017-07-19 |        101 |      1 | AI Development        | 2023-01-10 | 2023-12-31 | Lead Engineer     |
+|     10 | ajit          | Software Engineer   | IT              | 200000.00 | 2025-03-03 |        101 |      1 | AI Development        | 2023-01-10 | 2023-12-31 | Lead Engineer     |
+|      1 | John Doe      | Software Engineer   | IT              |  75000.00 | 2020-06-15 |        102 |      2 | Employee Training     | 2022-06-01 | 2022-12-01 | Project Manager   |
+|      2 | Jane Smith    | HR Manager          | Human Resources |  85000.00 | 2018-09-23 |        102 |      2 | Employee Training     | 2022-06-01 | 2022-12-01 | Project Manager   |
+|      3 | Michael Brown | Data Analyst        | Finance         |  72000.00 | 2019-11-12 |        102 |      2 | Employee Training     | 2022-06-01 | 2022-12-01 | Project Manager   |
+|      4 | Emily Johnson | Marketing Executive | Marketing       |  68000.00 | 2021-02-01 |        102 |      2 | Employee Training     | 2022-06-01 | 2022-12-01 | Project Manager   |
+|      5 | David Wilson  | Sales Manager       | Sales           |  90000.00 | 2017-07-19 |        102 |      2 | Employee Training     | 2022-06-01 | 2022-12-01 | Project Manager   |
+|     10 | ajit          | Software Engineer   | IT              | 200000.00 | 2025-03-03 |        102 |      2 | Employee Training     | 2022-06-01 | 2022-12-01 | Project Manager   |
+|      1 | John Doe      | Software Engineer   | IT              |  75000.00 | 2020-06-15 |        103 |      3 | Financial Analytics   | 2021-09-15 | 2022-08-30 | Data Analyst      |
+|      2 | Jane Smith    | HR Manager          | Human Resources |  85000.00 | 2018-09-23 |        103 |      3 | Financial Analytics   | 2021-09-15 | 2022-08-30 | Data Analyst      |
+|      3 | Michael Brown | Data Analyst        | Finance         |  72000.00 | 2019-11-12 |        103 |      3 | Financial Analytics   | 2021-09-15 | 2022-08-30 | Data Analyst      |
+|      4 | Emily Johnson | Marketing Executive | Marketing       |  68000.00 | 2021-02-01 |        103 |      3 | Financial Analytics   | 2021-09-15 | 2022-08-30 | Data Analyst      |
+|      5 | David Wilson  | Sales Manager       | Sales           |  90000.00 | 2017-07-19 |        103 |      3 | Financial Analytics   | 2021-09-15 | 2022-08-30 | Data Analyst      |
+|     10 | ajit          | Software Engineer   | IT              | 200000.00 | 2025-03-03 |        103 |      3 | Financial Analytics   | 2021-09-15 | 2022-08-30 | Data Analyst      |
+|      1 | John Doe      | Software Engineer   | IT              |  75000.00 | 2020-06-15 |        104 |      4 | Social Media Boost    | 2023-04-01 | 2023-10-31 | Marketing Head    |
+|      2 | Jane Smith    | HR Manager          | Human Resources |  85000.00 | 2018-09-23 |        104 |      4 | Social Media Boost    | 2023-04-01 | 2023-10-31 | Marketing Head    |
+|      3 | Michael Brown | Data Analyst        | Finance         |  72000.00 | 2019-11-12 |        104 |      4 | Social Media Boost    | 2023-04-01 | 2023-10-31 | Marketing Head    |
+|      4 | Emily Johnson | Marketing Executive | Marketing       |  68000.00 | 2021-02-01 |        104 |      4 | Social Media Boost    | 2023-04-01 | 2023-10-31 | Marketing Head    |
+|      5 | David Wilson  | Sales Manager       | Sales           |  90000.00 | 2017-07-19 |        104 |      4 | Social Media Boost    | 2023-04-01 | 2023-10-31 | Marketing Head    |
+|     10 | ajit          | Software Engineer   | IT              | 200000.00 | 2025-03-03 |        104 |      4 | Social Media Boost    | 2023-04-01 | 2023-10-31 | Marketing Head    |
+|      1 | John Doe      | Software Engineer   | IT              |  75000.00 | 2020-06-15 |        105 |      5 | Sales Strategy Revamp | 2022-02-10 | 2022-12-31 | Sales Director    |
+|      2 | Jane Smith    | HR Manager          | Human Resources |  85000.00 | 2018-09-23 |        105 |      5 | Sales Strategy Revamp | 2022-02-10 | 2022-12-31 | Sales Director    |
+|      3 | Michael Brown | Data Analyst        | Finance         |  72000.00 | 2019-11-12 |        105 |      5 | Sales Strategy Revamp | 2022-02-10 | 2022-12-31 | Sales Director    |
+|      4 | Emily Johnson | Marketing Executive | Marketing       |  68000.00 | 2021-02-01 |        105 |      5 | Sales Strategy Revamp | 2022-02-10 | 2022-12-31 | Sales Director    |
+|      5 | David Wilson  | Sales Manager       | Sales           |  90000.00 | 2017-07-19 |        105 |      5 | Sales Strategy Revamp | 2022-02-10 | 2022-12-31 | Sales Director    |
+|     10 | ajit          | Software Engineer   | IT              | 200000.00 | 2025-03-03 |        105 |      5 | Sales Strategy Revamp | 2022-02-10 | 2022-12-31 | Sales Director    |
+|      1 | John Doe      | Software Engineer   | IT              |  75000.00 | 2020-06-15 |        106 |     10 | Cloud Migration       | 2025-03-10 | 2025-12-31 | Software Engineer |
+|      2 | Jane Smith    | HR Manager          | Human Resources |  85000.00 | 2018-09-23 |        106 |     10 | Cloud Migration       | 2025-03-10 | 2025-12-31 | Software Engineer |
+|      3 | Michael Brown | Data Analyst        | Finance         |  72000.00 | 2019-11-12 |        106 |     10 | Cloud Migration       | 2025-03-10 | 2025-12-31 | Software Engineer |
+|      4 | Emily Johnson | Marketing Executive | Marketing       |  68000.00 | 2021-02-01 |        106 |     10 | Cloud Migration       | 2025-03-10 | 2025-12-31 | Software Engineer |
+|      5 | David Wilson  | Sales Manager       | Sales           |  90000.00 | 2017-07-19 |        106 |     10 | Cloud Migration       | 2025-03-10 | 2025-12-31 | Software Engineer |
+|     10 | ajit          | Software Engineer   | IT              | 200000.00 | 2025-03-03 |        106 |     10 | Cloud Migration       | 2025-03-10 | 2025-12-31 | Software Engineer |
++--------+---------------+---------------------+-----------------+-----------+------------+------------+--------+-----------------------+------------+------------+-------------------+
+36 rows in set (0.001 sec)
+
+MariaDB [ajit_emp]> select * from emp;
++--------+---------------+---------------------+-----------------+-----------+------------+
+| EMP_ID | EMP_NAME      | JOB_TITLE           | DEPARTMENT      | SALARY    | HIRE_DATE  |
++--------+---------------+---------------------+-----------------+-----------+------------+
+|      1 | John Doe      | Software Engineer   | IT              |  75000.00 | 2020-06-15 |
+|      2 | Jane Smith    | HR Manager          | Human Resources |  85000.00 | 2018-09-23 |
+|      3 | Michael Brown | Data Analyst        | Finance         |  72000.00 | 2019-11-12 |
+|      4 | Emily Johnson | Marketing Executive | Marketing       |  68000.00 | 2021-02-01 |
+|      5 | David Wilson  | Sales Manager       | Sales           |  90000.00 | 2017-07-19 |
+|     10 | ajit          | Software Engineer   | IT              | 200000.00 | 2025-03-03 |
++--------+---------------+---------------------+-----------------+-----------+------------+
+6 rows in set (0.000 sec)
+
+MariaDB [ajit_emp]> select * from emp_projects;
++------------+--------+-----------------------+------------+------------+-------------------+
+| PROJECT_ID | EMP_ID | PROJECT_NAME          | START_DATE | END_DATE   | ROLE              |
++------------+--------+-----------------------+------------+------------+-------------------+
+|        101 |      1 | AI Development        | 2023-01-10 | 2023-12-31 | Lead Engineer     |
+|        102 |      2 | Employee Training     | 2022-06-01 | 2022-12-01 | Project Manager   |
+|        103 |      3 | Financial Analytics   | 2021-09-15 | 2022-08-30 | Data Analyst      |
+|        104 |      4 | Social Media Boost    | 2023-04-01 | 2023-10-31 | Marketing Head    |
+|        105 |      5 | Sales Strategy Revamp | 2022-02-10 | 2022-12-31 | Sales Director    |
+|        106 |     10 | Cloud Migration       | 2025-03-10 | 2025-12-31 | Software Engineer |
++------------+--------+-----------------------+------------+------------+-------------------+
+6 rows in set (0.000 sec)
+
+MariaDB [ajit_emp]> select * from emp.EMP_ID = emp_projects.EMP_ID;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '.EMP_ID' at line 1
+MariaDB [ajit_emp]> select *
+    -> from emp , emp_projects
+    -> where <emp.EMP_ID = emp_projects.EMP_ID>;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '<emp.EMP_ID = emp_projects.EMP_ID>' at line 3
+MariaDB [ajit_emp]> Bye
+
+Ajit Kumar Behera@KEYSS106L c:\xampp
+# use ajit_emp
+'use' is not recognized as an internal or external command,
+operable program or batch file.
+
+Ajit Kumar Behera@KEYSS106L c:\xampp
+# mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 10
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> use ajit_emp
+Database changed
+MariaDB [ajit_emp]> select *
+    -> from emp NATURALJOIN emp_projects;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'emp_projects' at line 2
+MariaDB [ajit_emp]> show tables;
++--------------------+
+| Tables_in_ajit_emp |
++--------------------+
+| emp                |
+| emp_projects       |
++--------------------+
+2 rows in set (0.001 sec)
+
+MariaDB [ajit_emp]>  select *
+    -> from emp NATURALJOIN emp_projects;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'emp_projects' at line 2
+MariaDB [ajit_emp]> SELECT *
+    -> FROM emp
+    -> NATURAL JOIN emp_projects;
++--------+---------------+---------------------+-----------------+-----------+------------+------------+-----------------------+------------+------------+-------------------+
+| EMP_ID | EMP_NAME      | JOB_TITLE           | DEPARTMENT      | SALARY    | HIRE_DATE  | PROJECT_ID | PROJECT_NAME          | START_DATE | END_DATE   | ROLE              |
++--------+---------------+---------------------+-----------------+-----------+------------+------------+-----------------------+------------+------------+-------------------+
+|      1 | John Doe      | Software Engineer   | IT              |  75000.00 | 2020-06-15 |        101 | AI Development        | 2023-01-10 | 2023-12-31 | Lead Engineer     |
+|      2 | Jane Smith    | HR Manager          | Human Resources |  85000.00 | 2018-09-23 |        102 | Employee Training     | 2022-06-01 | 2022-12-01 | Project Manager   |
+|      3 | Michael Brown | Data Analyst        | Finance         |  72000.00 | 2019-11-12 |        103 | Financial Analytics   | 2021-09-15 | 2022-08-30 | Data Analyst      |
+|      4 | Emily Johnson | Marketing Executive | Marketing       |  68000.00 | 2021-02-01 |        104 | Social Media Boost    | 2023-04-01 | 2023-10-31 | Marketing Head    |
+|      5 | David Wilson  | Sales Manager       | Sales           |  90000.00 | 2017-07-19 |        105 | Sales Strategy Revamp | 2022-02-10 | 2022-12-31 | Sales Director    |
+|     10 | ajit          | Software Engineer   | IT              | 200000.00 | 2025-03-03 |        106 | Cloud Migration       | 2025-03-10 | 2025-12-31 | Software Engineer |
++--------+---------------+---------------------+-----------------+-----------+------------+------------+-----------------------+------------+------------+-------------------+
+6 rows in set (0.001 sec)
+
+MariaDB [ajit_emp]> SELECT e.EMP_ID, e.EMP_NAME, e.JOB_TITLE, e.DEPARTMENT, e.SALARY,
+    ->        NVL(p.PROJECT_NAME, 'No Project Assigned') AS PROJECT_NAME,
+    ->        p.START_DATE, p.END_DATE, p.ROLE
+    -> FROM emp e, emp_projects p
+    -> WHERE e.EMP_ID = p.EMP_ID(+);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ')' at line 5
+MariaDB [ajit_emp]> show tables;
++--------------------+
+| Tables_in_ajit_emp |
++--------------------+
+| emp                |
+| emp_projects       |
++--------------------+
+2 rows in set (0.003 sec)
+
+MariaDB [ajit_emp]> show databases;
++--------------------+
+| Database           |
++--------------------+
+| ajit               |
+| ajit_emp           |
+| information_schema |
+| my_database        |
+| my_database2       |
+| my_database3       |
+| mysql              |
+| performance_schema |
+| phpmyadmin         |
+| test               |
++--------------------+
+10 rows in set (0.001 sec)
+
+MariaDB [ajit_emp]> select User, Host from mysql.user
+    -> ;
++-------+-----------+
+| User  | Host      |
++-------+-----------+
+| root  | 127.0.0.1 |
+| root  | ::1       |
+| ajit  | localhost |
+| ajit1 | localhost |
+| pma   | localhost |
+| root  | localhost |
++-------+-----------+
+6 rows in set (0.007 sec)
+
+MariaDB [ajit_emp]> DROP USER 'ajit'@'localhost';
+Query OK, 0 rows affected (0.009 sec)
+
+MariaDB [ajit_emp]> select User, Host from mysql.user;
++-------+-----------+
+| User  | Host      |
++-------+-----------+
+| root  | 127.0.0.1 |
+| root  | ::1       |
+| ajit1 | localhost |
+| pma   | localhost |
+| root  | localhost |
++-------+-----------+
+5 rows in set (0.002 sec)
+
+MariaDB [ajit_emp]> DROP USER 'ajit1'@'localhost';
+Query OK, 0 rows affected (0.006 sec)
+
+MariaDB [ajit_emp]> select User, Host from mysql.user;
++------+-----------+
+| User | Host      |
++------+-----------+
+| root | 127.0.0.1 |
+| root | ::1       |
+| pma  | localhost |
+| root | localhost |
++------+-----------+
+4 rows in set (0.001 sec)
+
+MariaDB [ajit_emp]> create user 'ajit'@'localhost' identified by 'ajit';
+Query OK, 0 rows affected (0.004 sec)
+
+MariaDB [ajit_emp]> exit;
+Bye
+
+Ajit Kumar Behera@KEYSS106L c:\xampp
+# mysql -u ajit -p ajit;
+Enter password: ****
+ERROR 1044 (42000): Access denied for user 'ajit'@'localhost' to database 'ajit;'
+
+Ajit Kumar Behera@KEYSS106L c:\xampp
+# mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 12
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> use ajit_emp;
+Database changed
+MariaDB [ajit_emp]> select User, Host from mysql.user;
++------+-----------+
+| User | Host      |
++------+-----------+
+| root | 127.0.0.1 |
+| root | ::1       |
+| ajit | localhost |
+| pma  | localhost |
+| root | localhost |
++------+-----------+
+5 rows in set (0.002 sec)
+
+MariaDB [ajit_emp]> select * from emp;
++--------+---------------+---------------------+-----------------+-----------+------------+
+| EMP_ID | EMP_NAME      | JOB_TITLE           | DEPARTMENT      | SALARY    | HIRE_DATE  |
++--------+---------------+---------------------+-----------------+-----------+------------+
+|      1 | John Doe      | Software Engineer   | IT              |  75000.00 | 2020-06-15 |
+|      2 | Jane Smith    | HR Manager          | Human Resources |  85000.00 | 2018-09-23 |
+|      3 | Michael Brown | Data Analyst        | Finance         |  72000.00 | 2019-11-12 |
+|      4 | Emily Johnson | Marketing Executive | Marketing       |  68000.00 | 2021-02-01 |
+|      5 | David Wilson  | Sales Manager       | Sales           |  90000.00 | 2017-07-19 |
+|     10 | ajit          | Software Engineer   | IT              | 200000.00 | 2025-03-03 |
++--------+---------------+---------------------+-----------------+-----------+------------+
+6 rows in set (0.001 sec)
+
+MariaDB [ajit_emp]> select max(salary);
+ERROR 1054 (42S22): Unknown column 'salary' in 'field list'
+MariaDB [ajit_emp]> select max(SALARY);
+ERROR 1054 (42S22): Unknown column 'SALARY' in 'field list'
+MariaDB [ajit_emp]> select max(SALARY) from emp;
++-------------+
+| max(SALARY) |
++-------------+
+|   200000.00 |
++-------------+
+1 row in set (0.001 sec)
+
+MariaDB [ajit_emp]> select emp_name, max(salary)
+    -> from emp
+    -> group by emp_name
+    -> ;
++---------------+-------------+
+| emp_name      | max(salary) |
++---------------+-------------+
+| ajit          |   200000.00 |
+| David Wilson  |    90000.00 |
+| Emily Johnson |    68000.00 |
+| Jane Smith    |    85000.00 |
+| John Doe      |    75000.00 |
+| Michael Brown |    72000.00 |
++---------------+-------------+
+6 rows in set (0.001 sec)
+
+MariaDB [ajit_emp]> select *
+    -> from emp
+    -> where salary = (select max(salary)
+    ->                  from emp
+    ->                  where salary <(select max(salary)
+    ->                                  from emp
+    ->                                  ));
++--------+--------------+---------------+------------+----------+------------+
+| EMP_ID | EMP_NAME     | JOB_TITLE     | DEPARTMENT | SALARY   | HIRE_DATE  |
++--------+--------------+---------------+------------+----------+------------+
+|      5 | David Wilson | Sales Manager | Sales      | 90000.00 | 2017-07-19 |
++--------+--------------+---------------+------------+----------+------------+
+1 row in set (0.002 sec)
+
+MariaDB [ajit_emp]> delete from emp
+    -> where EMP_ID = 5;
+Query OK, 1 row affected (0.005 sec)
+
+MariaDB [ajit_emp]> select * from emp ;
++--------+---------------+---------------------+-----------------+-----------+------------+
+| EMP_ID | EMP_NAME      | JOB_TITLE           | DEPARTMENT      | SALARY    | HIRE_DATE  |
++--------+---------------+---------------------+-----------------+-----------+------------+
+|      1 | John Doe      | Software Engineer   | IT              |  75000.00 | 2020-06-15 |
+|      2 | Jane Smith    | HR Manager          | Human Resources |  85000.00 | 2018-09-23 |
+|      3 | Michael Brown | Data Analyst        | Finance         |  72000.00 | 2019-11-12 |
+|      4 | Emily Johnson | Marketing Executive | Marketing       |  68000.00 | 2021-02-01 |
+|     10 | ajit          | Software Engineer   | IT              | 200000.00 | 2025-03-03 |
++--------+---------------+---------------------+-----------------+-----------+------------+
+5 rows in set (0.000 sec)
+
+MariaDB [ajit_emp]> alter table emp
+    -> rename emp_id to id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'to id' at line 2
+MariaDB [ajit_emp]> alter table emp
+    -> rename column emp_id to id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'column emp_id to id' at line 2
+MariaDB [ajit_emp]> alter table emp
+    -> rename column emp_id to id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'column emp_id to id' at line 2
+MariaDB [ajit_emp]> ALTER TABLE emp RENAME COLUMN emp_id TO id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'COLUMN emp_id TO id' at line 1
+MariaDB [ajit_emp]> ALTER TABLE emp CHANGE emp_id id INT;
+Query OK, 0 rows affected (0.012 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [ajit_emp]> ALTER TABLE emp RENAME COLUMN emp_id TO id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'COLUMN emp_id TO id' at line 1
+MariaDB [ajit_emp]>
+
+
+
+===================================================================================================================================================
+
+Setting environment for using XAMPP for Windows.
+Ajit Kumar Behera@KEYSS106L c:\xampp
+# mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 56
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> use pra
+Database changed
+MariaDB [pra]> show tables;
+Empty set (0.001 sec)
+
+MariaDB [pra]> CREATE TABLE emp (
+    ->     id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     name VARCHAR(100) NOT NULL,
+    ->     dept_no INT NOT NULL
+    -> );
+Query OK, 0 rows affected (0.009 sec)
+
+MariaDB [pra]> show tables;
++---------------+
+| Tables_in_pra |
++---------------+
+| emp           |
++---------------+
+1 row in set (0.001 sec)
+
+MariaDB [pra]> CREATE TABLE department (
+    ->     dept_no INT PRIMARY KEY,
+    ->     dept_name VARCHAR(100) NOT NULL,
+    ->     location VARCHAR(100) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.015 sec)
+
+MariaDB [pra]> show tables;
++---------------+
+| Tables_in_pra |
++---------------+
+| department    |
+| emp           |
++---------------+
+2 rows in set (0.001 sec)
+
+MariaDB [pra]> INSERT INTO emp (name, dept_no)
+    -> VALUES (('ajit', 1),('deep',2),('abhi',4));
+ERROR 1241 (21000): Operand should contain 1 column(s)
+MariaDB [pra]> INSERT INTO emp (name, dept_no)
+    -> VALUES
+    ->     ('Sa', 1),
+    ->     ('John', 2),
+    ->     ('Emma', 3);
+Query OK, 3 rows affected (0.004 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+MariaDB [pra]> INSERT INTO department (dept_no, dept_name, location)
+    -> VALUES
+    ->     (1, 'HR', 'New York'),
+    ->     (2, 'IT', 'San Francisco'),
+    ->     (3, 'Finance', 'Chicago');
+Query OK, 3 rows affected (0.004 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+MariaDB [pra]> select * from emp
+    -> ;
++----+------+---------+
+| id | name | dept_no |
++----+------+---------+
+|  1 | Sa   |       1 |
+|  2 | John |       2 |
+|  3 | Emma |       3 |
++----+------+---------+
+3 rows in set (0.000 sec)
+
+MariaDB [pra]> select * from department;
++---------+-----------+---------------+
+| dept_no | dept_name | location      |
++---------+-----------+---------------+
+|       1 | HR        | New York      |
+|       2 | IT        | San Francisco |
+|       3 | Finance   | Chicago       |
++---------+-----------+---------------+
+3 rows in set (0.000 sec)
+
+MariaDB [pra]> select * from emp where name = 'Emma';
++----+------+---------+
+| id | name | dept_no |
++----+------+---------+
+|  3 | Emma |       3 |
++----+------+---------+
+1 row in set (0.001 sec)
+
+MariaDB [pra]> create index colname
+    -> on emp (name);
+Query OK, 0 rows affected (0.016 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [pra]> explain select * from emp where name = 'Emma';
++------+-------------+-------+------+---------------+---------+---------+-------+------+-----------------------+
+| id   | select_type | table | type | possible_keys | key     | key_len | ref   | rows | Extra                 |
++------+-------------+-------+------+---------------+---------+---------+-------+------+-----------------------+
+|    1 | SIMPLE      | emp   | ref  | colname       | colname | 402     | const | 1    | Using index condition |
++------+-------------+-------+------+---------------+---------+---------+-------+------+-----------------------+
+1 row in set (0.001 sec)
+
+MariaDB [pra]>
+
+3rd=========================================================================================================================================================MariaDB [pra]> explain select * from emp where name = 'Emma';
++------+-------------+-------+------+---------------+---------+---------+-------+------+-----------------------+
+| id   | select_type | table | type | possible_keys | key     | key_len | ref   | rows | Extra                 |
++------+-------------+-------+------+---------------+---------+---------+-------+------+-----------------------+
+|    1 | SIMPLE      | emp   | ref  | colname       | colname | 402     | const | 1    | Using index condition |
++------+-------------+-------+------+---------------+---------+---------+-------+------+-----------------------+
+1 row in set (0.001 sec)
+
+MariaDB [pra]> show tables
+    -> ;
++---------------+
+| Tables_in_pra |
++---------------+
+| department    |
+| emp           |
++---------------+
+2 rows in set (0.001 sec)
+
+MariaDB [pra]> select * from emp;
++----+------+---------+
+| id | name | dept_no |
++----+------+---------+
+|  1 | Sa   |       1 |
+|  2 | John |       2 |
+|  3 | Emma |       3 |
++----+------+---------+
+3 rows in set (0.000 sec)
+
+MariaDB [pra]> select * from department;
++---------+-----------+---------------+
+| dept_no | dept_name | location      |
++---------+-----------+---------------+
+|       1 | HR        | New York      |
+|       2 | IT        | San Francisco |
+|       3 | Finance   | Chicago       |
++---------+-----------+---------------+
+3 rows in set (0.000 sec)
+
+MariaDB [pra]> CREATE PROCEDURE GetEmpDetails()
+    -> BEGIN
+    ->     SELECT e.id, e.name, d.dept_name, d.location
+    ->     FROM emp e
+    ->     INNER JOIN department d ON e.dept_no = d.dept_no;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 5
+MariaDB [pra]> DELIMITER //
+MariaDB [pra]>
+MariaDB [pra]> CREATE PROCEDURE GetEmpDetails()
+    -> BEGIN
+    ->     SELECT e.id, e.name, d.dept_name, d.location
+    ->     FROM emp e
+    ->     INNER JOIN department d ON e.dept_no = d.dept_no;
+    -> END //
+Query OK, 0 rows affected (0.004 sec)
+
+MariaDB [pra]>
+MariaDB [pra]> DELIMITER ;
+MariaDB [pra]> CALL GetEmpDetails();
++----+------+-----------+---------------+
+| id | name | dept_name | location      |
++----+------+-----------+---------------+
+|  1 | Sa   | HR        | New York      |
+|  2 | John | IT        | San Francisco |
+|  3 | Emma | Finance   | Chicago       |
++----+------+-----------+---------------+
+3 rows in set (0.001 sec)
+
+Query OK, 0 rows affected (0.006 sec)
+
+MariaDB [pra]> show procedure status where db = 'pra';
++-----+---------------+-----------+----------------+---------------------+---------------------+---------------+---------+----------------------+----------------------+--------------------+
+| Db  | Name          | Type      | Definer        | Modified            | Created             | Security_type | Comment | character_set_client | collation_connection | Database Collation |
++-----+---------------+-----------+----------------+---------------------+---------------------+---------------+---------+----------------------+----------------------+--------------------+
+| pra | GetEmpDetails | PROCEDURE | root@localhost | 2025-03-26 16:09:38 | 2025-03-26 16:09:38 | DEFINER       |         | utf8mb4              | utf8mb4_general_ci   | utf8mb4_general_ci |
++-----+---------------+-----------+----------------+---------------------+---------------------+---------------+---------+----------------------+----------------------+--------------------+
+1 row in set (0.026 sec)
+
+MariaDB [pra]> SHOW CREATE PROCEDURE GetEmpDetails;
++---------------+-----------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+----------------------+--------------------+
+| Procedure     | sql_mode                                            | Create Procedure                                                                                                                                                                              | character_set_client | collation_connection | Database Collation |
++---------------+-----------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+----------------------+--------------------+
+| GetEmpDetails | NO_ZERO_IN_DATE,NO_ZERO_DATE,NO_ENGINE_SUBSTITUTION | CREATE DEFINER=`root`@`localhost` PROCEDURE `GetEmpDetails`()
+BEGIN
+    SELECT e.id, e.name, d.dept_name, d.location
+    FROM emp e
+    INNER JOIN department d ON e.dept_no = d.dept_no;
+END | utf8mb4              | utf8mb4_general_ci   | utf8mb4_general_ci |
++---------------+-----------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+----------------------+--------------------+
+1 row in set (0.001 sec)
+
+MariaDB [pra]>
+MariaDB [pra]>
+MariaDB [pra]>
+MariaDB [pra]>
+MariaDB [pra]> create view allemp as
+    -> select *
+    -> from emp;
+Query OK, 0 rows affected (0.007 sec)
+
+MariaDB [pra]> select * from allemp;
++----+------+---------+
+| id | name | dept_no |
++----+------+---------+
+|  1 | Sa   |       1 |
+|  2 | John |       2 |
+|  3 | Emma |       3 |
++----+------+---------+
+3 rows in set (0.001 sec)
+
+MariaDB [pra]> drop view allemp;
+Query OK, 0 rows affected (0.001 sec)
+
+MariaDB [pra]> select * from allemp;
+ERROR 1146 (42S02): Table 'pra.allemp' doesn't exist
+MariaDB [pra]> create view allemp as
+    -> select * from emp;
+Query OK, 0 rows affected (0.007 sec)
+
+MariaDB [pra]> select * from allemp;
++----+------+---------+
+| id | name | dept_no |
++----+------+---------+
+|  1 | Sa   |       1 |
+|  2 | John |       2 |
+|  3 | Emma |       3 |
++----+------+---------+
+3 rows in set (0.001 sec)
+
+MariaDB [pra]>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,178 @@
+Target
+
+"What is OOP, read in detail about OOP concept like data
+hiding, encapsulation, abstraction, inheritance etc"
+"Why use ""this"" keyword, what is constructor, how can
+overload constructor, create sample code"
+"What is Inheritance? in which case we should use inheritance?
+read about about inheritance in details and create sample code."
+What is Polymorphism? read in details and create sample code to display Polimorphism concept.
+what is Encapsulation? read in detail and create sample code to show encapsulation.
+Read in details about Association, Aggregation and Composition read in details and compare with each other to see the difference
+"What are abstration, read in deails about abstract class, 
+create sample code to create abstract class and use it."
+Read in details about Method Overridding and Method Overloading
+What the use of "super" and "static" keyword? create sample code to user super and static keywords.
+Read in details about to use date class and dateformating
+What is exception? learn in deeply about different type of exeption generated in code execution.
+"What is try-catch blok, how to use it and how it work to handle
+exception in code."
+What is Finally block, what the purpose to use it in exception handling.
+What is the difference between "throw" and "throws"?
+What is threading in programming? what is multithreading?
+What is the lifecycle of a thread?
+How can create thread?
+What is synchronization, how it work in threading?
+
+Read in details about HTML, CSS and Javascript
+"What is web, how web request are handled by web server?
+ what are client and server sides?
+what the use of HTML DocType, header tab and what is the web page structure? 
+Create sample html code by using above tags."
+"How to use different type of tags in HTML, read in details about to use Body Tag, 
+Paragraph Spacing, Line Breaks, Header Tags, Text Formatting and Decoration,
+what is inline text formatting?
+create sample html code by using above tags."
+"what is unordered and ordered lists, Image Insertion?
+how can embed Videos in HTML?
+what are absolute and relative files?
+ Read about referencing, link creation, anchor tags etc
+Create sample html code by using above tags."
+"Read about tables, nested tables, merging cells, text wrapping or column wrapping, table background image, cell Alignment etc
+Read about div, nested div, div aligment, span tag, difference between div and span, how to
+add css to align div etc
+Create sample html code by using above tags."
+"What is forms, form tags and attributes, forms - Post vs Get, input text fields,
+select menus, check boxes and radio buttons, text areas and buttons, Iframes"
+What is inline, internal and external CSS, what are class and ID selectors, Learn about Pseudo-classes, Styling Hyperlinks
+"Learn to use Chrome DevTools to edit any web page css 
+on crome browser."
+What the Conflicts Between Selectors
+What is Inheritance and the Universal Selector
+How to use margins and paddings, How to add Dimensions,How to center page content, What is absolute positioning, How to create pseudo-elements
+Build a Layout and show to trainer
+
+Learn to use Floats property, clear Floats
+Please create simple float layout and show to trainer
+What is box-sizing and border-box
+"What is Flexbox, Set spacing and aligning flex items, 
+What is flex property"
+Please build a simple flexbox layout and show to trainer.
+"What is Grid, Learn to sizing grid columns and rows, 
+How to align grid items"
+Learn to implement colors, images and Illustrations, icons, shadows, border-radius and whitespace
+"Please build a simple CSS Grid Layout and show to 
+trainer"
+What is JavaScript?
+Javascript variable declaration, typecasting, String, learn about Null and Undefined, conditional statement if/else and switch
+"Different type of operators arithmatic, assignment, 
+comparison and logical"
+Learn about implicit type Coercion and explicit type coercion
+Learn about object creation, read, delete, also learn about array declation, add/edit and delete array entries.
+"Use different type of loop, create sample code and 
+show to trainer"
+"How to create function, how to use, scop of function 
+and variable"
+Learn in details about DOM?
+"How to select HTML elements using getElementById(), 
+getElementsByClassName() and getElementsByTagName()?"
+"What is Query selector? learn in details about 
+querySelector() and querySelectorAll()?"
+"How to update HTML element content and attributes 
+using JavaScript?"
+How to update styles of an HTML element?
+What are Events, Event Listeners and Event Handlers.
+"How to add and remove classes to and from HTML 
+elements using JavaScript."
+What is Ajax, how to send request to server by Ajax?
+Learn to handle Ajax response from server.
+Learn to send POST and GET request to server.
+"What is jQuery? learn in details about the basic concept 
+of jQuery."
+Read in detail about selector and filters in jQuery.
+How to add/update HTML elements by jQuery?
+Learn to add/edit HTML elements style by jQuery?
+Learn to handle HTML events by jQuery.
+What is Php? read in details about PHP version and uses in web development.
+"What is XAMP? install on your machine and learn to run 
+web server and mysql server"
+"Learn about PHP code syntex, different way to start PHP 
+code and write statements."
+Learn about PHP variable declaration, variable scope and uses, Global and static keyword concept
+"Difference between echo and print, print_r? how to add comments? different way 
+to add comments."
+Php data types
+PHP objects, Strings, Constants, Operators and all other basics concepts.
+How to use conditional statements, if, else if and switch statements
+White, do while, for loop
+Function creation, local and global functions
+"Array, single and muli dimensional, how to add, delete and edit value in array, sort
+array"
+Handle form submission and creation, how to get data from GET and POST methods
+File handling
+Read/write in file
+
+File upload and validation for different types of files
+Cookies and session
+Callback function
+JSON data handling
+Exception handing
+Classes/Objects
+"Constructor, Destructor,Access Modifiers,Constants, Inheritance,Static Methods,
+Static Properties, Namespaces, Abstract Classes,Interfaces"
+Traits
+PHP mail
+What is MySQLi
+Date fucntions and uses
+Make database connection
+Create DB, Create Table, Insert Data, Get Last ID, Insert Multiple, Prepared, Select Data
+"Where clouse, Order By data in query, Delete record, update record and set Limit in
+query"
+What is database, different type of databases.
+"What is MySQL database, learn in details about, read
+about PhpMyAdmin"
+MySQL security and root superuser
+MySQL creating a database and table
+MySQL creating a new user
+MySQL database and table specific privileges
+MySQL modifying and deleting a table
+MySQL modifying and deleting a database
+Import and exprot database by command and PhpMyAdmin
+MySQL data types
+Select query
+Different keyword of MySql like Distinct
+Where clause, AND, OR and Order By
+INSER, UPDATE and DELETE queries
+Having clause
+Different types of JOIN
+Sub query
+Delete specific record from table
+Indexing
+Primary and Foreign keys
+Stored Procedures
+MySQL function
+MySQL view
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
