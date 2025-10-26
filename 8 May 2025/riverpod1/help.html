@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    lib/
+    ├── main.dart
+    ├── app.dart
+    ├── core/
+    │   └── providers/
+    │       └── name_provider.dart
+    ├── features/
+    │   └── home/
+    │       ├── home_screen.dart
+    │       └── widgets/
+    │           └── name_display.dart
+
+
+=====================================
+
+    ✅ Summary
+    | File                 | Purpose                                |
+    | -------------------- | -------------------------------------- |
+    | `name_provider.dart` | Provides static string data            |
+    | `main.dart`          | Entry point, initializes ProviderScope |
+    | `app.dart`           | Root widget for MaterialApp            |
+    | `home_screen.dart`   | Basic screen layout                    |
+    | `name_display.dart`  | Uses `ref.watch` to access the name    |
+
+    
+</body>
+</html>

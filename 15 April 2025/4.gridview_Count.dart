@@ -1,0 +1,49 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: GridExample(),
+    );
+  }
+}
+
+class GridExample extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('GridView.count Example'),
+      ),
+      body: GridView.count(crossAxisCount: 10,
+        crossAxisSpacing: 10,
+        mainAxisSpacing: 10,
+        children: [
+          Container(color: Colors.red,),
+          Container(color: Colors.pink,),
+          Container(color: Colors.orange,),
+          Container(color: Colors.lightGreenAccent,),
+          Container(color: Colors.tealAccent,),
+          Container(color: Colors.indigo,),
+          Container(color: Colors.red,),
+          Container(color: Colors.pink,),
+          Container(color: Colors.orange,),
+          Container(color: Colors.lightGreenAccent,),
+          Container(color: Colors.tealAccent,),
+          Container(color: Colors.indigo,),
+          Container(color: Colors.red,),
+          Container(color: Colors.pink,),
+          Container(color: Colors.orange,),
+          Container(color: Colors.lightGreenAccent,),
+          Container(color: Colors.tealAccent,),
+          Container(color: Colors.indigo,),
+        ],
+      ),
+      );
+  }
+}
