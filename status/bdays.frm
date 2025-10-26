@@ -1,0 +1,16 @@
+TYPE=VIEW
+query=select `status`.`employee`.`emp_id` AS `emp_id`,`status`.`employee`.`name` AS `name`,extract(year from from_days(to_days(current_timestamp()) - to_days(`status`.`employee`.`dob`))) + 0 AS `age`,`status`.`employee`.`dob` + interval extract(year from from_days(to_days(current_timestamp()) - to_days(`status`.`employee`.`dob`))) + 1 year AS `next_b_day`,to_days(`status`.`employee`.`dob` + interval extract(year from from_days(to_days(current_timestamp()) - to_days(`status`.`employee`.`dob`))) + 1 year) - to_days(current_timestamp()) AS `days_remaining` from `status`.`employee`
+md5=00e1e04c6e9f870870b744cf37fc1610
+updatable=1
+algorithm=0
+definer_user=statusk
+definer_host=localhost
+suid=1
+with_check_option=0
+timestamp=0001748595845410195
+create-version=2
+source=SELECT `employee`.`emp_id` AS `emp_id`, `employee`.`name` AS `name`, extract(year from from_days(to_days(current_timestamp()) - to_days(`employee`.`dob`))) + 0 AS `age`, `employee`.`dob`+ interval extract(year from from_days(to_days(current_timestamp()) - to_days(`employee`.`dob`))) + 1 year AS `next_b_day`, to_days(`employee`.`dob` + interval extract(year from from_days(to_days(current_timestamp()) - to_days(`employee`.`dob`))) + 1 year) - to_days(current_timestamp()) AS `days_remaining` FROM `employee`
+client_cs_name=utf8mb4
+connection_cl_name=utf8mb4_general_ci
+view_body_utf8=select `status`.`employee`.`emp_id` AS `emp_id`,`status`.`employee`.`name` AS `name`,extract(year from from_days(to_days(current_timestamp()) - to_days(`status`.`employee`.`dob`))) + 0 AS `age`,`status`.`employee`.`dob` + interval extract(year from from_days(to_days(current_timestamp()) - to_days(`status`.`employee`.`dob`))) + 1 year AS `next_b_day`,to_days(`status`.`employee`.`dob` + interval extract(year from from_days(to_days(current_timestamp()) - to_days(`status`.`employee`.`dob`))) + 1 year) - to_days(current_timestamp()) AS `days_remaining` from `status`.`employee`
+mariadb-version=100432

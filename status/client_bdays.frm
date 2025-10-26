@@ -1,0 +1,16 @@
+TYPE=VIEW
+query=select `status`.`client`.`client_id` AS `client_id`,`status`.`client`.`name` AS `name`,extract(year from from_days(to_days(current_timestamp()) - to_days(`status`.`client`.`client_dob`))) + 0 AS `age`,`status`.`client`.`client_dob` + interval extract(year from from_days(to_days(current_timestamp()) - to_days(`status`.`client`.`client_dob`))) + 1 year AS `next_b_day`,to_days(`status`.`client`.`client_dob` + interval extract(year from from_days(to_days(current_timestamp()) - to_days(`status`.`client`.`client_dob`))) + 1 year) - to_days(current_timestamp()) AS `days_remaining` from `status`.`client`
+md5=7b9a6e31ef532f07256104e0fee28d7a
+updatable=1
+algorithm=0
+definer_user=statusk
+definer_host=localhost
+suid=1
+with_check_option=0
+timestamp=0001748595845430724
+create-version=2
+source=SELECT `client`.`client_id` AS `client_id`, `client`.`name` AS `name`, extract(year from from_days(to_days(current_timestamp()) - to_days(`client`.`client_dob`))) + 0 AS `age`, `client`.`client_dob`+ interval extract(year from from_days(to_days(current_timestamp()) - to_days(`client`.`client_dob`))) + 1 year AS `next_b_day`, to_days(`client`.`client_dob` + interval extract(year from from_days(to_days(current_timestamp()) - to_days(`client`.`client_dob`))) + 1 year) - to_days(current_timestamp()) AS `days_remaining` FROM `client`
+client_cs_name=utf8mb4
+connection_cl_name=utf8mb4_general_ci
+view_body_utf8=select `status`.`client`.`client_id` AS `client_id`,`status`.`client`.`name` AS `name`,extract(year from from_days(to_days(current_timestamp()) - to_days(`status`.`client`.`client_dob`))) + 0 AS `age`,`status`.`client`.`client_dob` + interval extract(year from from_days(to_days(current_timestamp()) - to_days(`status`.`client`.`client_dob`))) + 1 year AS `next_b_day`,to_days(`status`.`client`.`client_dob` + interval extract(year from from_days(to_days(current_timestamp()) - to_days(`status`.`client`.`client_dob`))) + 1 year) - to_days(current_timestamp()) AS `days_remaining` from `status`.`client`
+mariadb-version=100432

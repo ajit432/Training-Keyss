@@ -1,0 +1,16 @@
+TYPE=VIEW
+query=select `status`.`project_progress`.`emp_id` AS `emp_id`,`status`.`project_progress`.`date` AS `date`,sum(`status`.`project_progress`.`totalhrs`) AS `hours_worked` from `status`.`project_progress` group by `status`.`project_progress`.`emp_id`,`status`.`project_progress`.`date`
+md5=df945d01bcd00d753b8ea4a33e3b4de0
+updatable=0
+algorithm=0
+definer_user=statusk
+definer_host=localhost
+suid=1
+with_check_option=0
+timestamp=0001748595845356293
+create-version=2
+source=SELECT `project_progress`.`emp_id` AS `emp_id`, `project_progress`.`date` AS `date`, sum(`project_progress`.`totalhrs`) AS `hours_worked` FROM `project_progress` GROUP BY `project_progress`.`emp_id`, `project_progress`.`date`
+client_cs_name=utf8mb4
+connection_cl_name=utf8mb4_general_ci
+view_body_utf8=select `status`.`project_progress`.`emp_id` AS `emp_id`,`status`.`project_progress`.`date` AS `date`,sum(`status`.`project_progress`.`totalhrs`) AS `hours_worked` from `status`.`project_progress` group by `status`.`project_progress`.`emp_id`,`status`.`project_progress`.`date`
+mariadb-version=100432

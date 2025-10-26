@@ -1,0 +1,16 @@
+TYPE=VIEW
+query=select `pra`.`emp`.`id` AS `id`,`pra`.`emp`.`name` AS `name`,`pra`.`emp`.`dept_no` AS `dept_no` from `pra`.`emp`
+md5=6573da68aafeab081d298df312b351ae
+updatable=1
+algorithm=0
+definer_user=root
+definer_host=localhost
+suid=2
+with_check_option=0
+timestamp=0001742988542793557
+create-version=2
+source=select * from emp
+client_cs_name=utf8mb4
+connection_cl_name=utf8mb4_general_ci
+view_body_utf8=select `pra`.`emp`.`id` AS `id`,`pra`.`emp`.`name` AS `name`,`pra`.`emp`.`dept_no` AS `dept_no` from `pra`.`emp`
+mariadb-version=100432
