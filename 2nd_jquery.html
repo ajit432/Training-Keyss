@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jQuery Example</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+  <div id="container">
+    <h1>Original Heading</h1>
+    <p>Original paragraph text.</p>
+    <h3>I Am not Removed ....</h3>
+  </div>
+
+  <button id="addButton">Add Paragraph</button>
+  <button id="updateButton">Update Content</button>
+  <button id="RemoveButton">Remove Content</button>
+
+  <script>
+    $(document).ready(function() {
+      // Adding a new paragraph using .append()
+      $("#addButton").click(function() {
+        $("#container").append("<p>New paragraph added dynamically!</p>");
+      });
+
+      // Updating the heading and paragraph content
+      $("#updateButton").click(function() {
+        $("#container h1").text("Updated Heading");
+        $("#container p").html("<strong>Updated paragraph content with HTML!</strong>");
+      });
+      $("#RemoveButton").click(function(){
+        $("#container h3").remove()
+      })
+    });
+  </script>
+
+</body>
+</html>

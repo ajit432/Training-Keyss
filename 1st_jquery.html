@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Example</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+    <button id="toggleBtn">Toggle Visibility</button>
+    <div id="box" style="width:100px; height:100px; background-color: blue; margin-top: 20px;"></div>
+
+    <script>
+        $(document).ready(function() {
+            $("#toggleBtn").click(function() {
+                $("#box").toggle(); // Toggles visibility of the box
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+
+#hoverDiv {
+    width: 200px;
+    height: 100px;
+    background-color: lightblue;
+    text-align: center;
+    line-height: 100px;
+    margin-bottom: 20px;
+  }
+
+  #inputField {
+    margin-bottom: 20px;
+  }
+
+  .hiddenButton {
+    display: none;
+  }
+
+  #list {
+    margin-top: 20px;
+  }
