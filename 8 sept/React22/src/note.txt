@@ -1,0 +1,203 @@
+================================================ Styling in React JS ==========================================================================
+How many types of styles do we have in React JS?
+Inline Style
+Use the style attribute directly on your elements.
+Syntax is a bit different from basic CSS — you need to use an object with camelCase properties.
+Example:
+
+<div style={{ color: 'blue', fontSize: '16px' }}>Hello World!</div>
+
+
+External Style
+Create a separate CSS file.
+Import that file into your component.
+Example:
+
+.container {
+  background-color: lightgray;
+  padding: 20px;
+}
+
+
+Then import in your React component:
+
+import './styles.css';
+
+
+CSS Modules
+Similar to external CSS files.
+But ensures that styles are locally scoped to a specific component — no global style leakage.
+Example:
+
+/* MyComponent.module.css */
+.container {
+  background-color: lightgray;
+  padding: 20px;
+}
+
+
+Then use in your component:
+
+import styles from './MyComponent.module.css';
+
+<div className={styles.container}>Hello World!</div>
+
+
+Styled Components
+A popular library that allows you to write CSS inside JavaScript components.
+This approach is called CSS-in-JS.
+Example:
+
+import styled from 'styled-components';
+
+const Button = styled.button`
+  background-color: ${props => props.primary ? 'blue' : 'gray'};
+  color: white;
+  padding: 10px 20px;
+  border: none;
+`;
+
+
+External CSS Libraries / Frameworks
+
+You can also use third-party CSS libraries in your React project:
+
+Material-UI
+React Bootstrap
+Tailwind CSS
+
+============================================================================== Inline Style in React ========================================================================================== 
+
+In HTML:
+
+<div style="color: blue; background-color: red;">
+  This is a div with inline styles.
+</div>
+
+
+In React:
+
+
+<div style={{ color: 'red', backgroundColor: 'green' }}>
+  React JS Style
+</div>
+
+
+Notes:
+Style is passed as a JavaScript object inside JSX.
+CSS properties must be written in camelCase.
+Use commas, not semicolons, after each property.
+
+
+How is React inline style different from regular HTML style?
+In HTML: style is a string ("color: red;")
+In React: style is an object ({ color: 'red' })
+Property names use camelCase instead of kebab-case.
+Values are in quotes if they are strings.
+
+
+Example: User Profile Card with Inline Style
+function App() {
+  return (
+    <div>
+      <h1 style={{ color: "red" }}>Inline Style in React</h1>
+      <div
+        style={{
+          border: "1px solid #ccc",
+          width: "200px",
+          boxShadow: "1px 2px 3px 0px #cccccc57",
+          margin: "10px",
+        }}
+      >
+        <img
+          style={{ width: "200px" }}
+          src="https://www.w3schools.com/howto/img_avatar.png"
+          alt=""
+        />
+        <div style={{ padding: "5px" }}>
+          <h4>Anil Sidhu</h4>
+          <p>Software Developer</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+Make It Reusable with a JS Style Object
+const cardStyle = {
+  border: "1px solid #ccc",
+  width: "200px",
+  boxShadow: "1px 2px 3px 0px #cccccc57",
+  margin: "10px",
+};
+
+const imageStyle = {
+  width: "200px",
+};
+
+const textContainerStyle = {
+  padding: "5px",
+};
+
+
+Use it in JSX:
+
+<div style={cardStyle}>
+  <img style={imageStyle} src="..." alt="" />
+  <div style={textContainerStyle}>
+    <h4>Anil Sidhu</h4>
+    <p>Software Developer</p>
+  </div>
+</div>
+
+
+Create Multiple Cards in the Same Row
+<div style={{ display: "flex", flexWrap: "wrap" }}>
+  <div style={cardStyle}>
+    <img style={imageStyle} src="..." alt="" />
+    <div style={textContainerStyle}>
+      <h4>Anil Sidhu</h4>
+      <p>Software Developer</p>
+    </div>
+  </div>
+
+  <div style={cardStyle}>
+    <img style={imageStyle} src="..." alt="" />
+    <div style={textContainerStyle}>
+      <h4>Anil Sidhu</h4>
+      <p>Software Developer</p>
+    </div>
+  </div>
+</div>
+display: "flex" helps to align cards side by side in the same row.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

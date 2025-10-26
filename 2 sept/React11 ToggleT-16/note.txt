@@ -1,0 +1,109 @@
+Toggle, Hide & Show in React JS
+What You'll Learn:
+How to define and update state
+How to show or hide elements or components
+How to build a simple toggle feature
+
+
+Step-by-Step: Toggle Text Example
+import { useState } from "react";
+
+function App() {
+  const [display, setDisplay] = useState(true);
+
+  return (
+    <div>
+      <h1>Toggle in React JS</h1>
+      <button onClick={() => setDisplay(!display)}>Toggle</button>
+      {display ? <h1>Anil Sidhu</h1> : null}
+    </div>
+  );
+}
+
+export default App;
+
+
+Explanation:
+We import useState to handle the toggle.
+display is a boolean value (true or false).
+On button click, we change the value of display.
+The heading will be shown only if display is true.
+
+Toggle a Component (Hide/Show Component)
+Create a Component
+User.jsx
+
+function User() {
+  return (
+    <div>
+      <h1>User Component</h1>
+    </div>
+  );
+}
+
+export default User;
+
+
+Import & Use the Component in App.jsx
+import { useState } from "react";
+import User from "./User";
+
+function App() {
+  const [display, setDisplay] = useState(true);
+
+  return (
+    <div>
+      <h1>Toggle in React JS</h1>
+      <button onClick={() => setDisplay(!display)}>Toggle</button>
+      {display ? <User /> : null}
+    </div>
+  );
+}
+
+export default App;
+
+
+What’s Happening:
+User component is conditionally rendered using {display ? <User /> : null}.
+On clicking the Toggle button, the component appears or disappears.
+
+
+
+=================================================================================================================
+
+Understanding Toggle, Hide & Show in React JS
+1. What is Toggle / Hide & Show?
+• Definition: In the context of UI, "toggle" simply means to hide and show an element or component. There is no difference between these terms in functionality.
+2. How React JS Handles Hide & Show (Difference from Core JavaScript/jQuery)
+• Core JavaScript/jQuery Approach:
+    ◦ Traditionally, in core JavaScript or jQuery, hide and show functionality is achieved by changing the style.display property of an HTML element.
+    ◦ To hide, you would set style.display = 'none'. To show, you would set style.display = 'block' (or another appropriate display value like inline-block, flex, etc.).
+• React JS Approach:
+    ◦ React JS does not use style changes (like style.display) for hide and show functionality.
+    ◦ Instead, React JS leverages state and conditionally renders items. This means items are either added to or removed from the DOM based on a condition.
+3. Implementing Hide & Show Functionality in React JS
+• Define a State:
+    ◦ You must declare a state variable (typically a boolean) to control the visibility.
+    ◦ Example: const [display, setDisplay] = useState(true);
+        ▪ display holds the current boolean value (e.g., true for visible, false for hidden).
+        ▪ setDisplay is the function to update this state.
+        ▪ useState(true) initializes the element/component to be visible by default.
+• Update the State on an Event (e.g., Button Click):
+    ◦ To toggle the visibility, you'll update the boolean state to its opposite value.
+    ◦ Example (on a button's onClick event):
+        ▪ This uses an arrow function to call setDisplay with the negated value of display (if display is true, it becomes false, and vice-versa).
+• Conditional Rendering (using Ternary Operator):
+    ◦ The JSX curly braces {} are used to embed JavaScript expressions, including conditional logic.
+    ◦ The ternary operator (condition ? value_if_true : value_if_false) is commonly used.
+    ◦ Syntax: {display ? <ElementOrComponentToShow /> : null}
+        ▪ If display is true, the <ElementOrComponentToShow /> will be rendered.
+        ▪ If display is false, null will be rendered, effectively removing the element/component from the DOM and making it invisible.
+• Examples:
+    ◦ Hiding/Showing an HTML Element (e.g., H1 tag):
+        ▪ If display is true, "Anil Sidhu" will be visible. If false, it will be hidden. You can also display another message or element when hidden, e.g., {display ? <h1>Anil Sidhu</h1> : <h1>No User Name</h1>}.
+    ◦ Hiding/Showing a Custom Component (e.g., User component):
+        ▪ First, define your User component (e.g., in User.jsx):
+        ▪ Then, import and conditionally render it in your main component:
+4. Interview Questions Related to Toggle/Hide & Show
+• How do you create hide and show functionality in React JS?
+• What is the difference between hide and show functionality in React JS compared to core JavaScript or jQuery?

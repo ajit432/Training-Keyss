@@ -1,0 +1,158 @@
+====================================================== Handle Props Side Effect with useEffect in component ===============================================================
+
+Make Component
+First, create a component called Counter.jsx:
+
+
+
+const Counter = () => {
+  return (
+    <div>
+      <h1>Counter Component</h1>
+    </div>
+  );
+};
+
+export default Counter;
+
+
+Pass Component in App.jsx
+Now render this component inside App.jsx:
+
+<div>
+  <h1>Handle Props Side Effect with useEffect in component</h1>
+  <Counter />
+</div>
+
+
+Apply useEffect to Handle Side Effects
+const handleCounter = () => {
+    console.log("handleCounter called");
+  };
+
+  useEffect(() => {
+    handleCounter();
+  }, []);
+
+Now you will handle side effects in your component using useEffect.
+
+
+
+How to Pass Props as Dependency in useEffect
+ const handleData = () => {
+    console.log("handleData called");
+  };
+
+useEffect(() => {
+    handleData();
+  }, [count, data]);
+
+
+====================================================== Use Effect Hook for Life Cycle Methods in React ===============================================================
+Human Life Cycle
+Think about the human life cycle:
+
+Birth (born)
+Grow up
+Death (expire)
+
+
+React Component Life Cycle
+Similarly, React components also have a life cycle:
+
+Mounting → component is created and added to the DOM
+Updating → component is updated (state or props change)
+Unmounting → component is removed from the DOM
+
+
+Phases of React Component Life Cycle
+Here are the 3 phases:
+
+Mounting
+Updating
+Unmounting
+
+How to Handle Life Cycle with useEffect
+We can handle each life cycle phase using the useEffect hook.
+
+
+
+Mounting
+useEffect(() => {
+  // this code will run only when component mounts
+}, []);
+Runs only once, when the component is added to the DOM.
+
+
+
+Updating
+useEffect(() => {
+  // this code will run on update
+}, [state1 or props]);
+Runs every time the state or props in dependency array change.
+
+
+
+Example:
+
+useEffect(() => {
+  console.log("update phase only");
+}, [count]);
+This will run every time the count value changes.
+
+
+
+Unmounting
+useEffect(() => {
+  return () => {
+    // this code will run on unmount
+  };
+}, []);
+Runs when the component is removed from DOM.
+
+
+
+Run on Every Life Cycle Event
+useEffect(() => {
+  // this code will run on every life cycle event (mount + update)
+});
+If you do not pass a dependency array, useEffect will run after every render.
+
+
+
+Unmount Example with Toggle Button
+const [display, setDisplay] = useState(false);
+
+{display ? <Counter count={count} data={data} /> : null}
+
+<button onClick={() => setDisplay(!display)}>Toggle</button>
+When display is true, the Counter component will show.
+
+When display is false, the Counter component will be removed (unmounted).
+
+
+
+Counter.jsx
+useEffect(() => {
+  return () => {
+    console.log("unmounting phase only");
+  };
+}, []);
+When Counter is removed from DOM, this code will run.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

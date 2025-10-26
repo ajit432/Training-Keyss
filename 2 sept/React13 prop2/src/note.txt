@@ -1,0 +1,83 @@
+Default Props
+function User({ name = "New User" }) {
+  return <h1>Hi, {name}</h1>;
+}
+
+export default User;
+
+
+Usage in App.jsx
+<User name="Anil Sidhu" />
+<User name="Sam" />
+<User name="Bhasker" />
+<User />          // Will show "Hi, New User"
+<User />          // Will show "Hi, New User"
+
+
+children Props (JSX as Props)
+When you pass JSX content between component tags, it is received as children.
+
+import Wrapper from "./Wrapper";
+
+function App() {
+  return (
+    <div>
+      <h1>Props in React js</h1>
+      <Wrapper color="Orange">
+        <h1>Hello Everyone</h1>
+      </Wrapper>
+
+      <Wrapper>
+        <h1>Hello Anil</h1>
+      </Wrapper>
+
+      <Wrapper>
+        <h1>Hello Admin</h1>
+        <h2 style={{ color: "Red" }}>Please Login</h2>
+      </Wrapper>
+    </div>
+  );
+}
+
+export default App;
+Wrapper.jsx
+function Wrapper({ children, color = "green" }) {
+  return (
+    <div
+      style={{
+        color: color,
+        border: "5px Solid Green",
+        width: "300px",
+        margin: "10px",
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+export default Wrapper;
+You can use props to customize the styles of components dynamically.
+
+=========================================================================
+More About Props in React JS
+1. Default Props
+• Purpose: Default props provide fallback values for properties that a parent component might not explicitly pass to its child. This is crucial for preventing UI issues or unexpected behavior when a required prop is missing. For instance, if a component expects a name prop, but none is provided, a default name like "New User" can be displayed instead of an undefined value.
+• Implementation: In functional components, default prop values can be set directly during prop destructuring using the = operator.
+    ◦ Example:
+    ◦ In this example, if the parent component renders <User /> without a name prop, the name will default to "New User". If rendered as <User name="Sam" />, "Sam" will be displayed. The source demonstrates that if a name prop is not passed, "Hi New User" appears, but if a name like "Bhaskar" is passed, then "Bhaskar" will be shown.
+• Benefits: Using default props makes components more robust and reusable, as they can function gracefully even when not all props are supplied.
+2. Usage in App.jsx (or any Parent Component)
+• App.jsx as the Root/Parent: In most React applications, App.jsx serves as the primary root component where other components are imported and rendered. It acts as a parent component, making it a common place to pass data down to its child components via props.
+• Passing Data from Parent to Child: To pass data from App.jsx to a child component (e.g., User or Wrapper), you define the props directly on the child component's JSX tag within App.jsx.
+• Syntax:
+• Dynamic Updates: When the state or variables defined in App.jsx (or any parent) change, React re-renders the App component, and the updated prop values are passed down to the child components, causing them to re-render and reflect the new data.
+3. Children Props (JSX as Props)
+• Definition: The children prop is a special prop in React that allows you to pass JSX or HTML content directly between the opening and closing tags of a component. It's not explicitly defined by the parent component but is automatically available to the child component.
+• How it Works:
+    ◦ When you place any content (text, other components, HTML elements) inside a component's tags, that content becomes the children prop for that component.
+    ◦ The child component then needs to explicitly render props.children (or destructured children) in its JSX to display that content.
+• Example (Wrapper Component):
+    ◦ In App.jsx (Parent Component):
+    ◦ In Wrapper.jsx (Child Component):
+• Key Behavior: The source demonstrates that if you put content like <h1>Hello Everyone</h1> between the <Wrapper> tags, the Wrapper component can access this content via its children prop and render it. You can pass any valid JSX, including multiple HTML tags or even other React components, as children. This is particularly useful for creating layout components or wrapper components that enclose and style dynamic content without needing to explicitly pass that content as a named prop.

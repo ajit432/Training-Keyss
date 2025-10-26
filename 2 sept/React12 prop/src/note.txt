@@ -1,0 +1,186 @@
+What are Props?
+Props (short for "properties") are like function parameters. They allow you to pass data from one component to another (typically from parent to child).
+
+
+
+User.jsx
+function User(props) {
+  return (
+    <div>
+      <h1>{props.name}</h1>
+    </div>
+  );
+}
+
+export default User;
+
+
+App.jsx
+
+import User from "./User";
+
+function App() {
+  return (
+    <div>
+      <h1>Props in React JS</h1>
+      <User name="Anil Sidhu" />
+    </div>
+  );
+}
+
+export default App;
+
+
+You can also use destructuring in the User component:
+
+function User({ name }) {
+  return <h1>{name}</h1>;
+}
+
+
+Passing Multiple Props
+<User name="Anil Sidhu" age={29} email="anil@test.com" />
+
+
+function User({ name, age, email }) {
+  return (
+    <div>
+      <h2>{name}</h2>
+      <h2>{age}</h2>
+      <h2>{email}</h2>
+    </div>
+  );
+}
+
+
+Pass Props as Variables
+let name = "Anil";
+let age = 29;
+let email = "anil@test.com";
+
+<User name={name} age={age} email={email} />
+
+
+Pass Props as Objects
+let user = { name: "Anil", age: 29, email: "anil@test.com" };
+
+<User user={user} />
+
+
+function User({ user }) {
+  return (
+    <div>
+      <h2>{user.name}</h2>
+      <h2>{user.age}</h2>
+      <h2>{user.email}</h2>
+    </div>
+  );
+}
+
+
+Pass Array Props
+let colleges = ["IIT", "DU", "NIT"];
+<College name={colleges[0]} />
+<College name={colleges[1]} />
+<College name={colleges[2]} />
+
+
+function College({ name }) {
+  return <h1>{name}</h1>;
+}
+
+
+Pass Props on Click (Dynamic Props)
+import { useState } from "react";
+import Student from "./Student";
+
+function App() {
+  const [student, setStudent] = useState();
+
+  return (
+    <div>
+      <h1>Props in React JS</h1>
+      {student && <Student name={student} />}
+      <button onClick={() => setStudent("Bhaskar")}>Update Student</button>
+    </div>
+  );
+}
+
+
+function Student({ name }) {
+  return <h1>Student Name: {name}</h1>;
+}
+
+
+
+
+============================================================================
+
+Here are comprehensive notes on "Props | Communicate Between Components" in React JS, drawing from the provided sources and our conversation history:
+What are Props?
+• Definition and Purpose: In React JS, Props (short for "properties") are used to pass data from one component to another, specifically from a parent component to a child component. They are the primary mechanism for transferring data between components.
+• Analogy to Function Parameters: You can think of props as similar to parameters used when calling a function. Just as you pass data to a function through parameters, you pass data to a component through props.
+• One-Way Data Flow: Props facilitate a unidirectional data flow (parent to child), meaning data flows down the component tree.
+How to Pass Data with Props (Parent to Child)
+1. Defining Props:
+    ◦ Props are defined on the child component within the JSX of the parent component.
+    ◦ You specify a prop name and its value.
+    ◦ Syntax: <ChildComponent propName="value" anotherProp={variableName} />.
+    ◦ You can pass as many props as needed.
+2. Types of Data that can be Passed:
+    ◦ Static Strings: Passed directly as string literals.
+        ▪ Example: <User name="Anil Sidhu" />.
+    ◦ JavaScript Variables/State: Enclosed in curly braces {} when passing.
+        ▪ Example: let userName = "Anil Sidhu"; <User name={userName} />.
+        ▪ This allows for dynamic data to be passed.
+    ◦ Numbers, Booleans: Also enclosed in curly braces.
+        ▪ Example: <User age={29} />.
+    ◦ Objects: You can create an object containing multiple data points and pass the entire object as a single prop.
+        ▪ Example: let userObj = { name: "Anil Sidhu", age: 29, email: "anil@test.com" }; <User userDetail={userObj} />. This avoids passing many individual props.
+    ◦ Arrays: Similar to objects, an entire array can be passed as a prop.
+        ▪ Example: let collegeNames = ["IIT", "DU", "MIT"]; <College names={collegeNames} />.
+    ◦ Functions/State Updaters: You can pass a function or a state setter function (like setStudent) as a prop. This is crucial for "lifting state up" to a parent component for sharing data between siblings.
+        ▪ Example: <AddUser onAddUser={handleAddUser} /> where handleAddUser is a function in the parent.
+    ◦ JSX/HTML Content (Children Prop): Content placed between the opening and closing tags of a component is automatically passed as a special prop called children.
+        ▪ Example: <Wrapper><h1>Hello Everyone</h1><p>Please Log In</p></Wrapper>. The Wrapper component would receive <h1>Hello Everyone</h1><p>Please Log In</p> as its children prop.
+    ◦ Styles: Style properties can be passed dynamically through props to change a child component's appearance.
+        ▪ Example: <Wrapper color="orange" />.
+How to Receive Data with Props (Child Component)
+1. Accessing Props:
+    ◦ In a functional component, props are received as the first argument to the function. By convention, this argument is often named props.
+    ◦ Example: function User(props) { return <h1>{props.name}</h1>; }.
+    ◦ If an object or array was passed, you access its properties using dot notation (e.g., props.user.name, props.names).
+2. Destructuring Props:
+    ◦ For cleaner code, you can destructure the props directly in the function's parameter list.
+    ◦ Example: function User({ name, age, email }) { return <div><h2>Name: {name}</h2><h2>Age: {age}</h2></div>; }.
+    ◦ If a nested object was passed as a prop, you would destructure that object (e.g., function User({ userDetail }) { return <h1>{userDetail.name}</h1>; }).
+3. Accessing children Prop:
+    ◦ To display content passed between component tags, you must explicitly render the children prop within the component's JSX.
+    ◦ Example: function Wrapper({ children }) { return <div style={someStyle}>{children}</div>; }.
+Default Props
+• Purpose: Default props allow you to set a fallback value for a prop if it is not explicitly passed by the parent component. This helps prevent UI issues if data is missing.
+• Implementation: You can define default values during prop destructuring using the = operator.
+    ◦ Example: function User({ name = "New User" }) { return <h1>Hi, {name}</h1>; }.
+    ◦ If the parent doesn't pass a name prop, "New User" will be displayed.
+Passing Styles with Props
+• Props can be used to dynamically change the style of a component.
+• The parent component passes a color or other style property as a prop, and the child component uses that prop within its inline style object.
+    ◦ Example: Parent passes <Wrapper color="orange" />. Child receives function Wrapper({ color = "green", children }) { return <div style={{ color: color }}>{children}</div>; }.
+• Default values can be set for style props as well.
+Passing State and State Updaters as Props
+• From Parent to Child: A parent component can pass its state variable and its state updater function down to a child component.
+• Lifting State Up: If multiple child components need to share or modify the same state, the state is "lifted up" to their closest common parent. The parent then passes the state and updater functions as props to the children.
+    ◦ Example: If AddUser (child 1) needs to update a username, and DisplayUser (child 2) needs to show it, the username state and setUserName function would reside in the App (parent) component. App passes setUserName to AddUser and username to DisplayUser.
+Key Concepts & Interview Questions
+• Difference between Props and State: Props are immutable and passed from parent to child, while state is mutable and managed within a component.
+• Unidirectional Data Flow: React's data flow is generally one-way, from parent to child via props.
+• "Lifting State Up": This is a common pattern for sharing state between sibling components by moving the state to their closest common ancestor.
+• Interview Questions:
+    ◦ What are props and how do you use them to communicate between components?
+    ◦ How do you pass different types of data (variables, objects, arrays, functions) as props?
+    ◦ How do you receive props in a functional component? What is prop destructuring?
+    ◦ What are default props and when would you use them?
+    ◦ How do you pass JSX/HTML content as a prop (children prop) and how do you render it?
+    ◦ Can you pass a function or a state setter function as a prop? If so, why and how?
+    ◦ What is the difference between Link and NavLink in React Router? (Relevant to active class, which is a form of dynamic styling based on "active" state often associated with props or context).
+    ◦ What is "lifting state up" and why is it important?

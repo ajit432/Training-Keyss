@@ -1,0 +1,47 @@
+body{
+    margin: 0;
+    padding: 0;
+    
+}
+
+.Header{
+    background-color: gainsboro;
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    align-items: center;
+    
+}
+
+.Leftside{
+    /* background-color: rgb(18, 129, 226); */
+    width:30%;
+}
+.Leftside > .link{ 
+    text-decoration: none;
+
+}
+
+.Rightside{
+    /* background-color: rgb(107, 216, 43); */
+    width: 70%;
+}
+
+.Rightside > ul{
+    display: flex; 
+    justify-content: space-around;
+    list-style-type: none;
+    
+}
+.Rightside > ul >li > .link{ 
+    text-decoration: none; 
+}
+
+.Collage{
+     display: flex; 
+    justify-content: space-around;
+    list-style-type: none;
+}
+.Collage >li > .link{ 
+    text-decoration: none; 
+}

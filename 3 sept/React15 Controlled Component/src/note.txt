@@ -1,0 +1,100 @@
+What is a Controlled Component?
+A controlled component is a form input field whose value is controlled by React using state.
+
+That means:
+
+The value typed in the input is stored in a useState() variable.
+Whenever the user types something, the state is updated.
+The input field shows the value from the state.
+
+
+Benefits
+Single Source of Truth
+Validation and Manipulation Before Submit
+Dynamic Updates Values
+
+
+How to idenitfy this is a Controlled component
+Error if we dont use Controlled value properly .
+Make Form get Input field values.
+Display input field values.
+
+
+Example
+import { useState } from "react";
+function App() {
+  const [name, setName] = useState("");
+  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("");
+  return (
+    <div>
+      <h1>Controlled Component</h1>
+      <form action="" method="get">
+        <input
+          type="text"
+          onChange={(event) => setName(event.target.value)}
+          placeholder="Enter Name"
+          value={name}
+        />
+        <br />
+        <br />
+        <input
+          type="password"
+          onChange={(event) => setPassword(event.target.value)}
+          placeholder="Enter Password"
+          value={password}
+        />
+        <br />
+        <br />
+        <input
+          type="text"
+          onChange={(event) => setEmail(event.target.value)}
+          placeholder="Enter Email"
+          value={email}
+        />
+        <br />
+        <br />
+
+        <button>Submit</button>
+        <button
+          onClick={() => {
+            setName("");
+            setEmail("");
+            setPassword("");
+          }}
+        >
+          Clear
+        </button>
+
+        <h1>{name}</h1>
+        <h1>{password}</h1>
+        <h1>{email}</h1>
+      </form>
+    </div>
+  );
+}
+
+
+
+Code Explanation (Simple)
+useState(""): Creates state with empty value
+onChange={(e) => setName(e.target.value)}: Every time user types, the value updates in state
+value={name}: Binds input field to state, so it's a controlled component
+Clear button: Resets all values to empty
+======================================================================================================================
+In React JS, a controlled component is an input element whose value is controlled by React's state. This means that the input field does not manage its own state; instead, its value is derived from the component's state, and any changes to the input are handled by updating that state.
+Key characteristics and requirements for a controlled component include:
+• State-Controlled Value: The value of the input field must be stored in and controlled by a React state.
+• onChange Event Handler: An onChange event is crucial. This event is triggered whenever the input's value changes, allowing React to capture the new value.
+• Value Attribute: The input field's value attribute must be directly attached to the component's state. This ensures that the displayed value always reflects the current state.
+To implement a controlled component, you would typically:
+1. Define a state to hold the input's value (e.g., name and setName using useState).
+2. Attach the state variable to the input field's value attribute.
+3. Add an onChange event handler to the input field that calls the state update function (setName) with event.target.value.
+Benefits of Controlled Components:
+Controlled components offer several advantages:
+• Single Source of Truth: The React state acts as the single source of truth for the input field's value. This means if the state changes from any other part of the application, the input field's value will automatically reflect that change.
+• Validation and Manipulation: You can easily implement validation and manipulation logic for the input field's value. Since the value is controlled by state, you can check its properties (e.g., maximum length, minimum value, specific characters) as soon as a user types or makes changes.
+• Dynamic Updates: The input's value can be dynamically updated from anywhere the state is accessible, whether through user interaction with the input itself, button clicks, or other state changes in the application. This provides a highly flexible and responsive user experience.
+Contrast with Uncontrolled Components:
+In contrast, uncontrolled components are input elements where React state is not used to manage their values. Instead, the DOM handles their values directly. Examples of obtaining values from uncontrolled components include using document.getElementById(), querySelector(), or the useRef hook, as these methods directly interact with the DOM object rather than a React state.

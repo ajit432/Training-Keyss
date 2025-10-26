@@ -1,0 +1,177 @@
+Handle Radio Button and Dropdown
+Radio Button
+Create Radio Buttons
+
+<h4>Select Gender</h4>
+
+<input type="radio" name="gender" id="male" />
+<label htmlFor="male">Male</label>
+
+<input type="radio" name="gender" id="female" />
+<label htmlFor="female">Female</label>
+
+
+name="gender" is same in both inputs, so only one can be selected.
+htmlFor="male" connects label to input. Clicking label selects the button.
+
+
+Add State
+const [gender, setGender] = useState("female");
+This line stores selected gender in state.
+
+Default value is "female".
+
+
+
+Add onChange and checked
+
+<input
+  type="radio"
+  name="gender"
+  id="male"
+  value="male"
+  onChange={(e) => setGender(e.target.value)}
+  checked={gender === "male"}
+/>
+<label htmlFor="male">Male</label>
+
+<input
+  type="radio"
+  name="gender"
+  id="female"
+  value="female"
+  onChange={(e) => setGender(e.target.value)}
+  checked={gender === "female"}
+/>
+<label htmlFor="female">Female</label>
+onChange updates gender in state.
+
+checked={gender === "male"} means if state is "male", then button is selected.
+
+
+
+Dropdown
+Create Dropdown
+
+<h2>Select City</h2>
+
+<select
+  defaultValue="delhi"
+  onChange={(e) => setCity(e.target.value)}
+>
+  <option value="noida">Noida</option>
+  <option value="gurgaon">Gurgaon</option>
+  <option value="delhi">Delhi</option>
+</select>
+defaultValue="delhi" selects Delhi by default.
+
+onChange stores selected city in state.
+
+
+
+State for Dropdown
+const [city, setCity] = useState("delhi");
+This line stores selected city.
+
+
+
+Display Output
+<h1>Selected Gender: {gender}</h1>
+<h1>Selected City: {city}</h1>
+===========================================================================================================================
+Handling radio buttons and dropdowns in React JS involves specific techniques for state management and event handling to ensure that selections are accurately captured and reflected in your application's UI.
+Handling Radio Buttons
+Radio buttons are designed for single selection within a group, meaning only one option can be chosen at a time from a set of choices.
+Here's how to handle them:
+1. HTML Structure and name Attribute:
+    ◦ You'll use the HTML <input type="radio"> element for each option.
+    ◦ Crucially, all radio buttons within a single logical group must have the same name attribute. This is an HTML behavior that ensures only one option can be selected at a time within that group. If their name attributes are different, you would be able to select multiple radio buttons simultaneously.
+    ◦ It's recommended to bind each radio button to a <label> element using the htmlFor attribute matching the input's id for better user experience, allowing users to click on the text label to select the radio button.
+    ◦ Each radio button should have a value attribute that represents the specific data associated with that option (e.g., value="Mail" or value="Female"). If a value attribute is not provided, the onChange event might return "on" as the value.
+2. State Management:
+    ◦ Declare a state variable to store the value of the currently selected radio button. Since only one can be selected, this state variable will typically hold a single string value, not an array. For example, const [genderState, setGender] = useState([]).
+3. Handling the onChange Event:
+    ◦ Attach an onChange event listener to each radio button.
+    ◦ Inside the onChange handler, you can access event.target.value to get the value of the selected radio button and update your state using the state updater function (e.g., setGender(event.target.value)).
+4. Setting a Default Selected Radio Button:
+    ◦ To make a specific radio button selected by default, use the checked attribute on the <input type="radio"> element.
+    ◦ The checked attribute should be a boolean expression that evaluates to true if that radio button's value matches the state's initial or current value. For instance, checked={genderState === 'Female'} would make the "Female" radio button selected if genderState is initialized to "Female".
+Example Flow for Radio Buttons:
+import React, { useState } from 'react';
+
+function GenderSelector() {
+  const [genderState, setGender] = useState('Female'); // Default to Female
+
+  const handleGenderChange = (event) => {
+    setGender(event.target.value);
+  };
+
+  return (
+    <div>
+      <h4>Select Gender</h4>
+      <div>
+        <input
+          type="radio"
+          id="male"
+          name="gender" // Same name for the group
+          value="Male"
+          onChange={handleGenderChange}
+          checked={genderState === 'Male'} // Dynamically check based on state
+        />
+        <label htmlFor="male">Male</label>
+      </div>
+      <div>
+        <input
+          type="radio"
+          id="female"
+          name="gender" // Same name for the group
+          value="Female"
+          onChange={handleGenderChange}
+          checked={genderState === 'Female'} // Dynamically check based on state
+        />
+        <label htmlFor="female">Female</label>
+      </div>
+      <h4>Selected Gender: {genderState}</h4>
+    </div>
+  );
+}
+Interview Question: You might be asked how to set a default selected radio button.
+Handling Dropdowns (Select Menus)
+Dropdowns, typically represented by the HTML <select> element, allow users to choose one option from a list.
+Here's how to handle them:
+1. HTML Structure:
+    ◦ Use the HTML <select> element, which will contain multiple <option> elements.
+    ◦ Each <option> element should have a value attribute.
+2. State Management:
+    ◦ Declare a state variable to store the value of the currently selected option in the dropdown. This will be a single string value. For example, const [city, setCity] = useState('Delhi').
+3. Handling the onChange Event:
+    ◦ Attach an onChange event listener to the <select> element.
+    ◦ The event.target.value within this handler will give you the selected option's value. Update your state with this value (e.g., setCity(event.target.value)).
+4. Setting a Default Selected Dropdown Value:
+    ◦ To set a default selected value in a dropdown, use the defaultValue attribute on the <select> tag.
+    ◦ Set defaultValue to the value of the <option> you wish to be selected initially (e.g., defaultValue="Delhi").
+Example Flow for Dropdowns:
+import React, { useState } from 'react';
+
+function CitySelector() {
+  const [city, setCity] = useState('Delhi'); // Default to Delhi
+
+  const handleCityChange = (event) => {
+    setCity(event.target.value);
+  };
+
+  return (
+    <div>
+      <h4>Select City</h4>
+      <select onChange={handleCityChange} defaultValue={city}> {/* defaultValue for initial selection */}
+        <option value="Noida">Noida</option>
+        <option value="Gurgaon">Gurgaon</option>
+        <option value="Delhi">Delhi</option>
+      </select>
+      <h4>Selected City: {city}</h4>
+    </div>
+  );
+}
+Interview Question: You might be asked how to set a default value in a selection (dropdown).
+
+
