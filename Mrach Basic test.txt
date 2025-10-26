@@ -1,0 +1,49 @@
+1.Write down OOPS main concept? 
+
+2.Difference between interface and abstract class? 
+
+3.Explain inheritance with example? 
+
+4.What is the local and global scope? explain with example. 
+
+5.Write an example by using switch and ternary operator? 
+---------------------------------------------------------------------------------------------------------------------------------------
+6.How to change the text color in HTML? 
+
+7.What is attribute in an HTML tag? 
+
+8.How to add submit button in HTML, explain with example? 
+
+9.What is the difference between get and post methods? 
+
+10.How many different types are to integrate CSS in HTML page, explain with example? 
+---------------------------------------------------------------------------------------------------------------------------------------
+11.How to add border to a div in HTML by CSS? 
+
+12.Why do we need to use float and position in CSS? explain with example. 
+---------------------------------------------------------------------------------------------------------------------------------------
+13.How to use JavaScript in HTML page? 
+
+14.Different data tyles in JavaScript? 
+
+15.What is the difference between == and === 
+---------------------------------------------------------------------------------------------------------------------------------------
+16.What is isset method in PHP? 
+
+17.What is the difference between include and require? 
+
+18.Explain different array types in PHP? 
+
+19.How to create database connection in PHP? 
+---------------------------------------------------------------------------------------------------------------------------------------
+20.What is ajax in JavaScript? explain with example. 
+---------------------------------------------------------------------------------------------------------------------------------------
+21.What is MySQL? 
+
+22.How many different types of Joins?
+
+23.Explain about primary key, foreign key and unique key? 
+
+24.What is indexing in MySQL? 
+
+25.Write INSERT, DELETE and UPDATE query for employee data table? 
