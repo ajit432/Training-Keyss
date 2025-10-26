@@ -1,0 +1,38 @@
+Saving user gadgets (POST /gadgets)
+
+Fetching the user's gadget list (GET /gadgets)
+
+Fetching a specific gadget (GET /gadgets/:id)
+
+Deleting a specific gadget (DELETE /gadgets/:id)
+
+Deleting all gadgets (DELETE /gadgets)
+
+
+📂 Project Structure
+/gadget-api
+│── /config          # Database configuration
+│── /controllers     # Controller logic for endpoints
+│── /middleware      # Middleware (e.g., authentication)
+│── /routes          # API route handlers
+│── /uploads         # Stores uploaded images
+│── /models          # Database models
+│── server.js        # Entry point
+│── package.json     # Dependencies
+-------------------------------------------------------------------------------------
+
+CREATE DATABASE gadgetdb;
+
+USE gadgetdb;
+
+CREATE TABLE gadgets (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    type ENUM('Mobile', 'Headphone', 'Tablet', 'Laptop') NOT NULL,
+    brand VARCHAR(100),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+
