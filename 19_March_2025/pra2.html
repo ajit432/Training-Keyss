@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar Example</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Navbar container */
+        .navbar {
+            position: relative;
+            height: 50px;
+            background-color: #333;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        /* The 3 lines (hamburger) */
+        .hamburger {
+            width: 30px;
+            height: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .hamburger div {
+            width: 30px;
+            height: 5px;
+            background-color: white;
+            transition: all 0.3s ease;
+        }
+
+        /* Hidden links initially */
+        .nav-links {
+            position: absolute;
+            top: 0;
+            left: -250px; /* Initially hide the links */
+            height: 100%;
+            background-color: #333;
+            width: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            visibility: hidden; /* Initially hidden */
+            transition: left 0.3s ease, visibility 0s 0.3s; /* Hide with delay */
+        }
+
+        /* Nav links styling */
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            text-align: center;
+            transition: background-color 0.3s;
+        }
+
+        .nav-links a:hover {
+            background-color: #575757;
+        }
+
+        /* Hover effect on the hamburger menu */
+        .navbar:hover .nav-links {
+            left: 0; /* Slide the links to the right */
+            visibility: visible; /* Make links visible */
+            transition: left 0.3s ease, visibility 0s; /* No delay for visibility change */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <!-- Hamburger menu (3 lines) -->
+        <div class="hamburger">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+
+        <!-- Navigation links (hidden initially) -->
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Support</a>
+            <a href="#">Help</a>
+            <a href="#">Login</a>
+        </div>
+    </div>
+
+</body>
+</html>

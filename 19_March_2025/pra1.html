@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pra2 </title>
+    <style>
+        .parent{
+            background-color: red;
+            height: 500px;
+            width: 500px;
+            /* visibility: hidden; */
+        }
+        .parent:hover{
+            background-color: rgb(235, 171, 171);
+            height: 500px;
+            width: 500px;
+            cursor: pointer;
+             
+        }
+        .parent:hover .child {
+            visibility: visible;
+        }
+        .child{
+            background-color: green;
+            height: 100px;
+            width: 100px;
+            visibility: hidden;
+        }
+        .child:hover {
+            
+            cursor: pointer;
+            background-color: orchid;
+        }
+        .child:hover ~ .parent {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="parent">
+        <div class="child"></div>
+    </div>
+</body>
+</html>    

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+.container {
+  display: grid;
+  grid-template-columns: 300px 100px 100px;
+  grid-template-rows: 100px 100px;
+  gap: 10px; /* Space between items */
+  
+ justify-content: center;   /*Centers the grid horizontally */
+  align-content: center;   /* Centers the grid vertically */
+  justify-items: center;
+  justify-items: center;
+  
+  height: 400px; /* Set a height for the container so we can see vertical alignment */
+  width: 100%;   /* Full width */
+  border: 2px dashed #000; /* Visualize the grid container */
+}
+
+ .item2, .item3, .item4, .item5 {
+  background-color: lightblue;
+  padding: 20px;
+  border: 1px solid #ccc;
+  text-align: center;
+}
+.item1{
+    grid-row: 1/3;
+    grid-column: 1/3;
+    background-color: lightcoral;
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="item1">Item 1</div>
+        <div class="item2">Item 2</div>
+        <div class="item3">Item 3</div>
+        <div class="item4">Item 4</div>
+        <div class="item5">Item 5</div>
+      </div>
+      
+</body>
+</html>

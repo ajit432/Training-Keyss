@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Box-Sizing Example</title>
+  <style>
+    /* Apply content-box to the first div */
+    /* Content-Box (.content-box): */
+    /* The width is 200px, but the padding (20px on all sides) and border (5px on all sides) are added to the total size. 
+The total width of this element will be 200px (width) + 40px (padding) + 10px (border) = 250px.
+The total height will be 100px (height) + 40px (padding) + 10px (border) = 150px. */
+    .content-box {
+      box-sizing: content-box;
+      width: 200px;
+      height: 100px;
+      padding: 20px;
+      border: 5px solid blue;
+      background-color: lightcoral;
+      margin-bottom: 20px;
+    }
+
+    /* Apply border-box to the second div */
+    /* Border-Box (.border-box):
+
+The width is 200px, and this includes padding and border within that 200px.
+Even though padding and border are set, the total width will remain 200px, including the padding and borders.
+The total height will also remain 100px, with padding and border included within the height. */
+    .border-box {
+      box-sizing: border-box;
+      width: 400px;
+      height: 400px;
+      padding: 20px;
+      border: 5px solid blue;
+      background-color: lightgreen;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="content-box">
+    <p>Content-Box (width + padding + border)</p>
+  </div>
+
+  <div class="border-box">
+    <p>Border-Box (width includes padding + border)</p>
+  </div>
+
+</body>
+</html>

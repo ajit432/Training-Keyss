@@ -1,0 +1,180 @@
+task-30//1//	Training//	What the Conflicts Between Selectors //	1 hour
+task-31// 2//	Training//	What is Inheritance and the Universal Selector	//2 hour
+task-32//3//	Training//	How to use margins and paddings, How to add Dimensions,How to center page content, What is absolute positioning, How to create pseudo-elements//	4 hour
+task-33//4//	Training//	Build a Layout and show to trainer//	1 hour
+
+
+
+<!-- ********************************************************** -->
+What the Conflicts Between Selectors ?
+In CSS (Cascading Style Sheets), selectors are patterns used to select and style HTML elements. Conflicts between selectors arise when multiple selectors apply to the same element, leading to ambiguity in how styles are applied. These conflicts occur when two or more selectors target the same element with different style rules. The browser needs a mechanism to resolve these conflicts, and this is where the concept of specificity and cascading come into play.
+Types of Conflicts Between Selectors
+1.Specificity Conflicts:
+Specificity determines which CSS rule takes precedence when multiple rules apply to the same element.
+specificity of a selector is calculated based on the types of components it includes:
+1.Inline styles (styles directly in the HTML element) have the highest specificity.
+2.IDs are more specific than classes or element selectors
+3.Classes, attributes, and pseudo-classes have a lower specificity than IDs but are more specific than element selectors.
+4.Element selectors have the lowest specificity.
+
+example:
+#header {
+    color: red;  /* ID selector */
+}
+.title {
+    color: blue;  /* Class selector */
+}
+h1 {
+    color: green;  /* Element selector */
+}
+
+2.Cascading Conflicts: 
+When two CSS rules have the same specificity, the order in which they are defined in the stylesheet determines which rule takes precedence. This is known as the cascade. The rule that appears last in the CSS will override previous rules with the same specificity.
+
+example:
+p {
+    color: yellow;
+}
+p {
+    color: purple;
+}
+<!-- ********************************************************** -->
+3.Inheritance Conflicts:
+In CSS, some properties are inherited by default (e.g., color, font-family, line-height), while others are not (e.g., margin, padding, border). Inherited properties are passed down from parent elements to their children unless explicitly overridden.
+example :
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Inheritance Example</title>
+        <style>
+            body {
+                color: black;  /* Inherited by child elements */
+                font-family: Arial, sans-serif;  /* Inherited by child elements */
+            }
+            
+            .highlight {
+                color: red;  /* Overrides inherited color */
+            }
+            
+            p {
+                font-family: 'Times New Roman', serif;  /* Overrides inherited font-family */
+            }
+            </style>
+      </head>
+      <body>
+          <div>
+              <p class="highlight">This text should be red, but the font is Times New Roman.</p>
+            </div>
+        </body>
+        </html>
+        4.Important Rule Conflicts: 
+        If a style is marked with !important, it will override other conflicting styles, regardless of specificity or the cascade order. However, !important can be overridden by another !important rule if it has higher specificity or appears later in the stylesheet.
+        example:    
+        p {
+            color: blue !important;
+        }
+        
+        p {
+            color: red;
+        }
+        
+<!-- ********************************************************** -->
+
+How to center page content
+
+1.Centering Text Horizontally
+.center-text {
+    text-align: center;
+  }
+
+  2.Centering a Block Element Horizontally
+  .center-block {
+    width: 50%; /* or any fixed width */
+    margin: 0 auto; /* This centers the block horizontally */
+  }
+
+  3. Centering an Element Both Horizontally and Vertically Using Flexbox
+  .center-flex {
+    display: flex; /* Enables Flexbox layout */
+    justify-content: center; /* Centers horizontally */
+    align-items: center; /* Centers vertically */
+    height: 100vh; /* Ensure it takes full height of the viewport */
+  }
+4.  Centering an Element Using Grid Layout
+.center-grid {
+    display: grid; /* Enable Grid layout */
+    place-items: center; /* Centers both horizontally and vertically */
+    height: 100vh; /* Ensure it takes full height of the viewport */
+  }
+
+  5. Centering Using Positioning (Absolute Position)
+  .center-absolute {
+    position: absolute;
+    top: 50%; /* Move to 50% from the top */
+    left: 50%; /* Move to 50% from the left */
+    transform: translate(-50%, -50%); /* Offset the element by 50% of its size to truly center it */
+  }
+
+  
+  Summary of Centering Methods:
+Text Centering: Use text-align: center for horizontal centering of text.
+Block Element Centering (Horizontal): Use margin: 0 auto and set a width to center block elements.
+Flexbox Centering: Use display: flex, justify-content: center, and align-items: center to center both horizontally and vertically.
+Grid Layout Centering: Use display: grid and place-items: center to center both horizontally and vertically.
+Absolute Positioning: Use position: absolute, top: 50%, left: 50%, and transform: translate(-50%, -50%) for centering.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--! ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
+Part 1: What are the Conflicts Between Selectors?
+What I Learn:
+
+Specificity Conflict: Different CSS selectors (e.g., class selectors, ID selectors, tag selectors) have different levels of specificity. Understanding this hierarchy helps in solving conflicts when multiple selectors target the same element.
+Importance of Order: If selectors have the same specificity, the order in which they appear in the stylesheet determines which one takes precedence.
+Overriding Styles: How to use !important to force a style to override others, although this is generally discouraged because it can make styles harder to maintain.
+Part 2: What is Inheritance and the Universal Selector?
+What I Learn:
+
+Inheritance in CSS: Some CSS properties, like color or font-family, are inherited from parent elements to their child elements. I learn which properties are inherited by default and how to control this behavior using inherit, initial, and unset.
+Universal Selector (*): This selector targets all elements within a document. I learn how to use it to apply styles universally, such as resetting margins and paddings or setting a global font style.
+Part 3: How to Use Margins and Paddings, How to Add Dimensions, and How to Center Page Content
+What I Learn:
+
+Margins vs. Paddings: The difference between margin (space outside an element) and padding (space inside an element) is clarified. I'll also learn how to manipulate them to control the spacing around elements.
+Adding Dimensions: How to use width, height, min-width, and max-width to define the size of elements.
+Centering Content: Methods for centering content both vertically and horizontally using margin: auto, flexbox, and grid. I learn the best approach for different situations (e.g., centering a block element versus centering text).
+Part 4: What is Absolute Positioning, How to Create Pseudo-Elements, and Build a Layout
+What I Learn:
+
+Absolute Positioning: How the position: absolute; property works relative to its closest positioned ancestor. I learn how to control the position of an element within a container using top, left, right, and bottom values.
+Pseudo-Elements: I learn how to create pseudo-elements like ::before and ::after to insert content before or after an element’s content, often used for decorative purposes.
+Building a Layout: Combining everything to build a simple layout using positioning, margins, paddings, flexbox, or grid. This could involve constructing a header, main content, and footer structure and ensuring responsive design principles are met.
+How to Build a Layout and Show to Trainer:
+After mastering these concepts, I could use them to build a webpage layout and demonstrate the following:
+
+Use flexbox or grid to create a responsive layout with header, navigation, main content, and footer sections.
+Center the page content both vertically and horizontally using the methods learned.
+Implement absolute positioning for elements like a floating button or sticky sidebar.
+Add pseudo-elements for decorative purposes, such as icons or additional text before/after elements.
+Demonstrate the handling of conflicts between selectors, ensuring that the layout works smoothly across browsers and devices.
+
+

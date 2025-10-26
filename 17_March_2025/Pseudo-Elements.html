@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pseudo-Elements</title>
+    <style>
+        .parent{
+            height: 400px;
+            width: 900px;
+            background-color: green;
+            position: relative;
+        }
+        p{
+            padding: 10px;
+        }
+        p::before{
+            content: "👌👌👌";
+        }
+
+        .parent::before{
+            position: absolute;
+            height: 400px;
+            width: 900px;
+            background-color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="parent">
+        <p>Heloo Dear ! </p>
+    </div>
+</body>
+</html>

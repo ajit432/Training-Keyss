@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Color Implementations in CSS</title>
+  <style>
+    /* Set full height for the body and remove default margin */
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Background with Linear Gradient */
+    .gradient-bg {
+      background: linear-gradient(to right, #ff6347, #00bfff); /* HEX */
+      padding: 50px;
+      color: white;
+      text-align: center;
+    }
+
+    /* Section using named color */
+    .color-name {
+      background-color: lightgreen; /* Color Name */
+      padding: 50px;
+      text-align: center;
+      color: darkgreen;
+    }
+
+    /* Section using HEX color */
+    .hex-color {
+      background-color: #ff6347; /* HEX */
+      padding: 50px;
+      text-align: center;
+      color: white;
+    }
+
+    /* Section using RGB color */
+    .rgb-color {
+      background-color: rgb(255, 99, 71); /* RGB */
+      padding: 50px;
+      text-align: center;
+      color: white;
+    }
+
+    /* Section using RGBA color */
+    .rgba-color {
+      background-color: rgba(255, 99, 71, 0.5); /* RGBA (with transparency) */
+      padding: 50px;
+      text-align: center;
+      color: white;
+    }
+
+    /* Section using HSL color */
+    .hsl-color {
+      background-color: hsl(9, 100%, 64%); /* HSL */
+      padding: 50px;
+      text-align: center;
+      color: white;
+    }
+
+    /* Section using HSLA color */
+    .hsla-color {
+      background-color: hsla(9, 100%, 64%, 0.7); /* HSLA (with transparency) */
+      padding: 50px;
+      text-align: center;
+      color: white;
+    }
+
+    /* Text shadow for better readability */
+    h1 {
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Title styling */
+    .title {
+      text-align: center;
+      font-size: 2em;
+      margin-top: 20px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Title Section -->
+  <div class="title">
+    <h1>CSS Color Implementations</h1>
+  </div>
+
+  <!-- Linear Gradient Section -->
+  <div class="gradient-bg">
+    <h2>Linear Gradient (HEX)</h2>
+    <p>This section uses a linear gradient from #ff6347 to #00bfff.</p>
+  </div>
+
+  <!-- Named Color Section -->
+  <div class="color-name">
+    <h2>Named Color (lightgreen)</h2>
+    <p>This section uses the color name "lightgreen" for the background.</p>
+  </div>
+
+  <!-- HEX Color Section -->
+  <div class="hex-color">
+    <h2>HEX Color (#ff6347)</h2>
+    <p>This section uses the HEX color code "#ff6347" (Tomato).</p>
+  </div>
+
+  <!-- RGB Color Section -->
+  <div class="rgb-color">
+    <h2>RGB Color (rgb(255, 99, 71))</h2>
+    <p>This section uses the RGB color "rgb(255, 99, 71)" (Tomato).</p>
+  </div>
+
+  <!-- RGBA Color Section -->
+  <div class="rgba-color">
+    <h2>RGBA Color (rgba(255, 99, 71, 0.5))</h2>
+    <p>This section uses the RGBA color "rgba(255, 99, 71, 0.5)" (with transparency).</p>
+  </div>
+
+  <!-- HSL Color Section -->
+  <div class="hsl-color">
+    <h2>HSL Color (hsl(9, 100%, 64%))</h2>
+    <p>This section uses the HSL color "hsl(9, 100%, 64%)" (Tomato red).</p>
+  </div>
+
+  <!-- HSLA Color Section -->
+  <div class="hsla-color">
+    <h2>HSLA Color (hsla(9, 100%, 64%, 0.7))</h2>
+    <p>This section uses the HSLA color "hsla(9, 100%, 64%, 0.7)" (with transparency).</p>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,265 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+main{
+    width: 100vw;
+    height: auto;
+    /* background-color: black; */
+}
+
+#headandbody{
+    /* background-color: violet; */
+    height: 534px;
+    width: 100%;
+    /* background-image: url(https://html5up.net/uploads/demos/forty/images/banner.jpg); */
+    position: relative;
+    /* display: grid; */
+}
+
+#headandbody::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(https://html5up.net/uploads/demos/forty/images/banner.jpg);  
+    background-size: cover;
+    background-position: center;
+    opacity: 0.5; /* Adjust the opacity of the background image */
+    z-index: -1; /* Make sure the image stays behind other content */
+}
+
+#headandbody::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Dark overlay with 50% opacity */
+    z-index: -1; /* Stay behind the text */
+}
+
+
+
+
+.nav_bar{
+    height: 78px;
+    /* background-color: red; */
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+     
+}
+.nav_bar>.nav_logo{
+    /* background-color: green; */
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 20px;
+    margin-left: 10px;
+    justify-content: start;
+    align-items: center;
+     
+}
+.nav_bar>.nav_logo>h1{
+    background: white;
+    padding: 3px;
+    font-size: larger;
+}
+.nav_bar>.nav_logo>h1:hover{
+  cursor: pointer;
+  background-color: aqua;
+     
+}
+.nav_bar>.nav_logo>h2{
+     color: white;
+     font-size:  small;
+}
+.nav_bar>.nav_logo>h2:hover{
+    cursor: pointer;
+    color: aqua;
+       
+  }
+.nav_bar>.nav_links{
+    /* background-color: orange; */
+    /* padding: 20px; */
+    display: grid;
+    grid-template-columns: repeat(4,auto);
+    gap: 10px;
+}
+.nav_bar>.nav_links>a{
+   /* background-color: lawngreen; */
+   padding: 10px;
+   border-radius: 10px;
+   text-decoration: none;
+   color: white;
+}
+.nav_bar>.nav_links>a:hover{
+   color: aqua;
+   background-color: rgba(0, 0, 0, 0.5);
+}
+/* nav end  */
+
+.Body_contain{
+    /* background-color: red; */
+    height: 85%;
+    display: grid;
+    align-items: center;
+}
+.Body_contain>.content{
+    /* background-color: yellow; */
+    height: 40%;
+    display: grid;
+    grid-template-rows: auto auto;
+}
+.Body_contain>.content>.upper{
+ /* background-color:green; */
+ display: grid;
+ align-items: center;
+ justify-items: start;
+ padding-left: 50px;
+}
+.Body_contain>.content>.upper>h1{
+     color: white;
+    position: relative
+}
+.Body_contain>.content>.upper>h1::after {
+    content: "";
+    position: absolute;
+    bottom: -12px;
+    left: 0;
+    width: 222%;
+    height: 2px;
+    background-color: white;
+}
+
+.Body_contain>.content>.lower{
+ /* background-color:navajowhite; */
+ display: grid;
+ grid-template-columns: auto auto;
+ justify-items: start;
+ padding-left: 50px;
+}
+.Body_contain>.content>.lower>.left{
+ color: white;
+ font-size: larger;
+}
+.Body_contain>.content>.lower>.left>pre{
+    font-size: 18px;
+}
+
+
+.Body_contain>.content>.lower>.right{
+    color: white;
+    /* background-color: black; */
+    border: 2px solid white;
+    height: 43%;
+    width: 60%;
+}
+
+.Body_contain>.content>.lower>.right:hover{
+    color: aqua;
+    border: 2px solid aqua;
+    cursor: pointer;
+}
+.Body_contain>.content>.lower>.right>.box>h2{
+    
+ padding-left: 20px;
+ padding-top: 4px;
+font-size: 20px;
+}
+
+
+/* end  */
+
+
+.body_containe2{
+    /* background-color: red; */
+    height: 310px;
+}
+
+.body_containe2>.photo_frame{
+    /* background-color: burlywood; */
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 40% 60%;
+}
+
+
+.body_containe2>.photo_frame>.left_photo{
+    /* background-color: aqua; */
+    position: relative;
+    background-image: url(https://cdn.pixabay.com/photo/2024/04/04/03/08/ai-generated-8674235_1280.png);
+    background-size: cover;
+    background-position: center;
+    opacity: 0.3;
+    transition: opacity 1s ease;
+    z-index: 1;
+    display: grid;
+    align-items: end;
+    justify-items: start;
+}
+.body_containe2>.photo_frame>.left_photo:hover {
+    opacity: 1;
+    cursor: pointer;
+}
+.body_containe2>.photo_frame>.left_photo>.name{
+    /* background-color: red; */
+    height: 40%;
+    width: 40%;
+    z-index: 4;
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    color: white;
+}
+ 
+ 
+
+.body_containe2>.photo_frame>.right_photo{
+    /* background-color: aqua; */
+    position: relative;
+    background-image: url(https://dadvengers.com/wp-content/uploads/2021/04/rev-1-TAJ-FP-0183_High_Res_JPEG-scaled-scaled.jpeg);
+    background-size: cover;
+    background-position: center;
+    opacity: 0.3;
+    transition: opacity 1s ease;
+    z-index: 1;
+    display: grid;
+    align-items: end;
+    justify-items: start;
+}
+.body_containe2>.photo_frame>.right_photo:hover {
+    opacity: 1;
+    cursor: pointer;
+}
+.body_containe2>.photo_frame>.right_photo>.name{
+    /* background-color: red; */
+    height: 40%;
+    width: 40%;
+    z-index: 4;
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    color: white;
+}
+
+/* =============== */
+
+#body_containe3>.photo_frame{
+    /* background-color: burlywood; */
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 60%  40%;
+}
+.body_containe2>.photo_frame>.left_photo2{
+    background-image: url(https://japancitytour.com/wp-content/uploads/2021/03/doraemon.jpg); 
+}
+.body_containe2>.photo_frame>.right_photo2{
+    background-image: url(https://static1.colliderimages.com/wordpress/wp-content/uploads/2023/06/ben-10-movies.jpg);  
+}

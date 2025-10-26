@@ -1,0 +1,38 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+main{
+    width: 100%;
+    height: 100vh;
+    /* background-color: blue; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url(https://cdn.pixabay.com/photo/2021/09/07/07/11/game-console-6603120_1280.jpg);
+    background-size: cover;
+}
+main>.con{
+    width: 36%;
+    height: 86%;
+    /* background-color: red; */
+}
+main>.con>center>h1{
+    text-decoration: underline;
+    color: white;
+}
+main>.con>center>form{
+    color: white;
+}
+main>.con>center>form>#sub{
+    padding: 7px;
+    color: black;
+}
+main>.con>center>form>a{
+    color: white;
+}
+main>.con>center>form>a:visited{
+    color: white;
+}
+ 

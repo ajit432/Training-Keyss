@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Image Implementations in CSS & HTML</title>
+  <style>
+    /* Set full height for the body and remove default margin */
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Section using <img> tag */
+    .img-tag {
+      text-align: center;
+      margin: 20px;
+    }
+
+    /* Section using background-image in CSS */
+    .background-image {
+      background-image: url('https://cdn.pixabay.com/photo/2024/09/19/07/30/horses-9057950_1280.jpg'); /* Example placeholder image */
+      background-size: cover; /* Cover the whole section */
+      background-position: center; /* Center the background */
+      height: 300px;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2em;
+    }
+
+    /* Section using background-image with repeat */
+    .background-repeat {
+      background-image: url('https://cdn.pixabay.com/photo/2024/09/19/07/30/horses-9057950_1280.jpg');
+      background-repeat: repeat;
+      height: 300px;
+      color: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.5em;
+    }
+
+    /* Section using background-image with no-repeat */
+    .background-no-repeat {
+      background-image: url('https://cdn.pixabay.com/photo/2024/09/19/07/30/horses-9057950_1280.jpg');
+      background-repeat: no-repeat;
+      background-size: contain; /* Contain the image within the section */
+      height: 300px;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2em;
+    }
+
+    /* Section with gradient and image overlay */
+    .gradient-overlay {
+      background: linear-gradient(to right, rgba(0, 0, 0, 0.5), rgba(255, 0, 0, 0.5)), url('https://cdn.pixabay.com/photo/2024/09/19/07/30/horses-9057950_1280.jpg');
+      background-size: cover;
+      background-position: center;
+      height: 300px;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2em;
+    }
+
+    /* Styling the title and header text */
+    .title {
+      text-align: center;
+      font-size: 2em;
+      margin-top: 20px;
+    }
+
+    /* Add some spacing between sections */
+    .section {
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Title Section -->
+  <div class="title">
+    <h1>CSS & HTML Image Implementations</h1>
+  </div>
+
+  <!-- <img> tag implementation -->
+  <div class="section img-tag">
+    <h2>Using the &lt;img&gt; Tag</h2>
+    <img src="https://cdn.pixabay.com/photo/2024/09/19/07/30/horses-9057950_1280.jpg" alt="Placeholder Image" width="600">
+    <p>This section uses the &lt;img&gt; tag to display an image.</p>
+  </div>
+
+  <!-- CSS Background Image (Cover) -->
+  <div class="section background-image">
+    <h2>Background Image (Cover)</h2>
+    <p>Background image covers the entire section.</p>
+  </div>
+
+  <!-- CSS Background Image (Repeat) -->
+  <div class="section background-repeat">
+    <h2>Background Image (Repeat)</h2>
+    <p>Background image repeats inside the section.</p>
+  </div>
+
+  <!-- CSS Background Image (No Repeat) -->
+  <div class="section background-no-repeat">
+    <h2>Background Image (No Repeat)</h2>
+    <p>Background image does not repeat and is contained within the section.</p>
+  </div>
+
+  <!-- Gradient and Image Overlay -->
+  <div class="section gradient-overlay">
+    <h2>Gradient Overlay with Image</h2>
+    <p>This section has a gradient overlay on top of the background image.</p>
+  </div>
+
+</body>
+</html>

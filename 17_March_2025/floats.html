@@ -1,0 +1,44 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Floats</title>
+ </head>
+ <style>
+main{
+  width: 100%;
+  height: 100%;
+
+}
+.cards{
+  width: 100%;
+  height:  100vh;
+  background-color: aquamarine;
+  border: 2px solid black;
+  
+}
+img{
+  float: right;
+}
+.items{
+ 
+  background-color: red;
+  border: 1px solid blue;
+}
+.cards:nth-last-child(2){
+  float: left;
+  /* clear: both; */
+}
+ </style>
+ <body>
+  <main>
+    <div class="cards">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbOjx6yKGZkTt9opb-qePxte6fZcYkLU7UOA&s" alt="">
+      <div class="items">Lorem .</div>
+      <div class="items">ipsum dolor sit, amet consectetur adipisicing elit. Modi earum nihil a aliquid omnis voluptatem quidem ipsa doloribus placeat voluptatibus cum adipisci, rerum ea magnam consequatur officia similique, deleniti aspernatur 2</div>
+      <div class="items">item 3</div>
+    </div>
+  </main>
+ </body>
+ </html>

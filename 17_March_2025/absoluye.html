@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absolute Position</title>
+    <style>
+        .Parent{
+            height: 100vh;
+            width: 100%;
+            background-color: aqua;
+            position: relative;
+            top: 10px;
+            left: 50px;
+        }
+        .child{
+            height: 50%;
+            width: 50%;
+            background-color: red;
+            position: relative;
+            top: 10px;
+            left: 50px;
+
+        }
+        .Sub_child{
+            height: 50%;
+            width: 50%;
+            background-color: violet;
+            position: absolute;
+            top: 10px;
+            left: 50px;
+
+        }
+        .Sub_child>p{
+            margin: 20px;
+            padding: 20px;
+            color: teal;
+        }
+    </style>
+</head>
+<body>
+    <div class="Parent"><p>Parent Div</p>
+        <div class="child"><p>child Div</p>
+            <div class="Sub_child"><p>Sub_child Div</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

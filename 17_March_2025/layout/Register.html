@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="./Register.css">
+</head>
+<body>
+    <main>
+        <div>
+            <center><h1>Registration Page</h1><br><br>
+            <form>
+                <label for="First_name">First Name :</label>
+                <input type="text" placeholder="Enter Your First Name" id="First_name" name="First_name"> <br><br>
+                <label for="Last_name">Last Name :</label>
+                <input type="text" placeholder="Enter Your Last Name" id="Last_name" name="Last_name"> <br><br>
+                <label for="Phone">Phone :</label>
+                <input type="text" placeholder="Enter Your Phone Number" id="Phone" name="Phone"> <br><br>
+                <label for="Eamil">Eamil :</label>
+                <input type="email" placeholder="Enter Your Eamil id" id="Eamil" name="Eamil"> <br><br>
+                <label for="gender">Gender :</label>
+                <label for="male">Male</label>
+                <input type="radio" id="male" name="gender">
+                <label for="female">Female</label>
+                <input type="radio" id="female" name="gender"><br><br>
+
+                <label for="type_game">Game Type :</label>
+                <select name="Type_of_game" id="Type_of_game">
+                    <option value="" disabled selected >Choose Which Type Of Game</option>
+                    <option value="Mobile Game">Mobile Game</option>
+                    <option value="PC Game">PC Game</option>
+                </select> <br><br>
+                <label for="mode_of_game">Mode Of Game :</label>
+                <select name="mode_of_game" id="mode_of_game">
+                    <option value="" disabled selected >Choose Which Mode Of Game</option>
+                    <option value="Car"> Car Racing</option>
+                    <option value="Bike">Bike Racing  </option>
+                    <option value="multiplayer"> Multi-Player Racing  </option>
+                </select> <br><br>
+                <input type="submit" value="Register">
+            </form>
+        </center>
+        </div>
+    </main>
+</body>
+</html>
