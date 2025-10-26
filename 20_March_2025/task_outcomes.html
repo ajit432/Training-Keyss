@@ -1,0 +1,22 @@
+
+1.Implicit Type Coercion (Type Coercion):
+
+When It Happens: Implicit coercion typically occurs when you use operators like ==, +, etc., and when the language needs to reconcile data types to complete an operation.
+
+
+let result = '5' + 5; // '55' //Here, JavaScript implicitly converts the number 5 to a string and concatenates it with '5'.
+5 == '5'; // true //JavaScript converts the string '5' to the number 5, so the comparison is true.
+
+
+2.Explicit Type Coercion (Type Casting):
+
+When It Happens: Explicit coercion is used when the programmer knows exactly what type the value should be and applies a conversion function or operator to force the conversion.
+
+let num = Number('5'); // Explicitly converts string '5' to number 5
+let str = String(5); // Explicitly converts number 5 to string '5'
+
+
+
+Summary:
+Implicit coercion happens automatically when different data types are involved in an operation, and the language tries to make the types compatible.
+Explicit coercion happens when the programmer intentionally converts one type to another using built-in functions or operators.

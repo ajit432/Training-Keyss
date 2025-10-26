@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Create The Element</h1>
+    <div class="body">
+        <h2 class="klo">fist child of klo</h2>
+    </div>
+
+    <script>
+        let parent = document.querySelector(".body")
+        console.log(parent);
+        
+        let y = document.createElement("h2")
+        y.innerText="HIIIIII"
+        parent.appendChild(y)
+
+        let d = document.createElement("img")
+        d.setAttribute("src",'https://cdn.pixabay.com/photo/2025/02/25/10/07/pelican-9430027_1280.jpg')
+        parent.appendChild(d)
+        
+        
+        let n = document.querySelector(".klo")
+        let b = document.createElement("h1")
+        b.innerText="H1 Element last child of klo"
+
+        parent.insertBefore(b,n)
+        
+        
+    </script>
+</body>
+</html>
